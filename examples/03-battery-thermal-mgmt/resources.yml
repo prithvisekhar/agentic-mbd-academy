@@ -1,0 +1,7 @@
+# Links per tier. Link only; do not copy external content.
+example: 03-battery-thermal-mgmt
+tier0_onramp: "Stateflow Onramp, Simscape Onramp, Simscape Battery Onramp (optional)"
+tier1: "CTMS Lightbulb temperature control (optional, supervised) + TCLab (default hardware)"
+tier2: "MathWorks Coolant Control example; EV Battery Thermal Management example"
+last_verified: 2026-11-30
+# TODO(verify): add exact URLs from common/resources/external-sources.md

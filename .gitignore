@@ -1,0 +1,22 @@
+# MATLAB / Simulink
+*.asv
+*.autosave
+*.slxc
+*.mexa64
+*.mexw64
+*.mexmaci64
+slprj/
+codegen/
+*_ert_rtw/
+*_grt_rtw/
+*_ert_shrlib_rtw/
+sfprj/
+resources/project/*.xml.bak
+# Test outputs
+test-results/
+code-coverage/
+# Docs build
+site/
+docs/examples/
+.venv/
+__pycache__/

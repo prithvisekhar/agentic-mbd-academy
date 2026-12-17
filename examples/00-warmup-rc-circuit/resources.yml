@@ -1,0 +1,7 @@
+# Links per tier. Link only; do not copy external content.
+example: 00-warmup-rc-circuit
+tier0_onramp: "Simulink Onramp"
+tier1: "CTMS RC Circuit hardware activity"
+tier2: "Simulink Support Package for Arduino - Get Started example"
+last_verified: 2026-11-30
+# TODO(verify): add exact URLs from common/resources/external-sources.md

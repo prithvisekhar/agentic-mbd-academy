@@ -1,0 +1,7 @@
+# Links per tier. Link only; do not copy external content.
+example: 02-adaptive-cruise-control
+tier0_onramp: "Control Design Onramp, Stateflow Onramp"
+tier1: "CTMS Cruise Control (model only, no hardware)"
+tier2: "MathWorks ACC Using MPC; ACC with Sensor Fusion"
+last_verified: 2026-11-30
+# TODO(verify): add exact URLs from common/resources/external-sources.md

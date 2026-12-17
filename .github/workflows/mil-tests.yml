@@ -1,0 +1,28 @@
+name: MIL tests
+
+# Note: on GitHub-hosted runners, MATLAB products are auto-licensed for PUBLIC repositories only,
+# and transformation products (MATLAB Coder, Embedded Coder) are excluded.
+# Private repositories need a batch licensing token in secret MLM_LICENSE_TOKEN.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  mil:
+    runs-on: ubuntu-latest
+    # env:
+    #   MLM_LICENSE_TOKEN: ${{ secrets.MLM_LICENSE_TOKEN }}   # uncomment for private repos
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@v2
+        with:
+          # TODO(verify): pin release to match common/setup/versions.md
+          products: Simulink Simulink_Test Stateflow Control_System_Toolbox
+      - name: Run MIL test task
+        uses: matlab-actions/run-build@v2
+        with:
+          tasks: test

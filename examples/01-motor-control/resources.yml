@@ -1,0 +1,7 @@
+# Links per tier. Link only; do not copy external content.
+example: 01-motor-control
+tier0_onramp: "Simulink Onramp, Control Design Onramp"
+tier1: "CTMS DC Motor Speed and Position + DC Motor hardware activity"
+tier2: "Simulink Support Package for Arduino - PID control example (optional: Motor Control Blockset)"
+last_verified: 2026-11-30
+# TODO(verify): add exact URLs from common/resources/external-sources.md
