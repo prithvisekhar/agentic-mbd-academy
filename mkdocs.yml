@@ -1,7 +1,7 @@
 site_name: Agentic MBD Academy
 site_description: Agentic Model-Based Design with MATLAB/Simulink - MIL, SIL, HIL - Traditional vs MCP
-# TODO(verify): set site_url to https://<owner>.github.io/<repo>/ after forking
-repo_url: ""
+site_url: https://prithvisekhar.github.io/agentic-mbd-academy/
+repo_url: https://github.com/prithvisekhar/agentic-mbd-academy
 theme:
   name: material
   features:
