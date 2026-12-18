@@ -79,10 +79,10 @@ Phases 01-04 contain `traditional/` and `agentic/` sub-folders.
 - Kirkpatrick focus: L3 (applied on real work) and L4 (business results) for programme reporting.
 
 ## 11. Open items (to confirm)
-- Licence for this repository's own content (e.g. MIT for code, CC BY 4.0 for docs) - owner decision.
-- Public vs private repository (affects free CI licensing and content sensitivity).
 - Exact pinned MATLAB release and toolkit versions.
 - Verify each CTMS page against the pinned MATLAB release.
+
+*(Resolved: Repository content is licensed under CC BY 4.0 in `LICENSE`; repository is public for GitHub-hosted MATLAB CI auto-licensing.)*
 
 ## 12. Left to the builder
 - Model internals, test case details, diagrams and page wording, within the rules in `agent.md`.

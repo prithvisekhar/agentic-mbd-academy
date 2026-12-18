@@ -9,7 +9,7 @@ Status keys: [ ] to do, [~] in progress, [x] done.
 - [x] MIL test workflow (MATLAB build tool) with structure sanity test
 - [x] Resource ladder pages and `resources.yml` per example
 - [x] project.md, plan.md, agent.md
-- [ ] Choose repository content licence (open item)
+- [x] Choose repository content licence (CC BY 4.0)
 - [ ] Pin MATLAB release and agentic toolkit versions in `common/setup/versions.md`
 - [ ] Verify CTMS and MathWorks links; add "last verified" dates
 - [ ] 00 Warm-up: RC circuit model, MIL test, Arduino wiring guide
