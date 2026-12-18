@@ -1,38 +1,57 @@
 # Agentic Model-Based Design Academy (MATLAB/Simulink)
 
-A forkable, self-paced learning project for engineers who want to become capable in
-**agentic Model-Based Design (MBD)** across **MIL, SIL and HIL**, comparing a
-**traditional workflow** with an **agentic workflow using MCP** in every phase.
+[![MIL tests](https://github.com/prithvisekhar/agentic-mbd-academy/actions/workflows/mil-tests.yml/badge.svg)](https://github.com/prithvisekhar/agentic-mbd-academy/actions/workflows/mil-tests.yml)
+[![Build and publish docs](https://github.com/prithvisekhar/agentic-mbd-academy/actions/workflows/docs.yml/badge.svg)](https://github.com/prithvisekhar/agentic-mbd-academy/actions/workflows/docs.yml)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 
-> Status: **V1 - repository skeleton.** Content is being built in versions V1 to V5. See `plan.md`.
+**Read the Academy site:** [https://prithvisekhar.github.io/agentic-mbd-academy/](https://prithvisekhar.github.io/agentic-mbd-academy/)
+
+A forkable, self-paced learning project for engineers building capability in **agentic Model-Based Design (MBD)** across **MIL, SIL, PIL, and HIL**—comparing a **Traditional Simulink workflow** side by side with an **Agentic workflow using MCP** in every phase.
+
+---
 
 ## How it works
-- **Read** everything on the project site (GitHub Pages), built automatically from this repository.
-- **Fork** the repository and walk through the examples that match your need.
-- **Practise** each phase twice: Traditional track, then Agentic (MCP) track.
-- **Prove** your capability with evidence in your own `learner/` folder.
+1. **Read** the walkthroughs on the [published Academy site](https://prithvisekhar.github.io/agentic-mbd-academy/) (auto-built from `docs/` and `examples/` on every push to `main`).
+2. **Fork** this repository and follow [First steps after forking](docs/getting-started/first-steps-after-forking.md).
+3. **Set up** your MATLAB/Simulink environment and MCP client in [Setup](common/setup/README.md).
+4. **Practise** each phase twice: **Traditional** first, then **Agentic (MCP)**—always keeping a human approval gate at the end of every phase.
+5. **Prove** your capability with plots, test reports, and comparison logs in `learner/`.
 
-## Examples
-| # | Example | Focus | Hardware |
-|---|---|---|---|
-| 00 | RC Circuit warm-up | First-order system, first hardware run | Arduino + RC circuit |
-| 01 | Motor Control | Plant and controller modelling | Arduino + DC motor + encoder |
-| 02 | Adaptive Cruise Control | Plant and controller at system level, mode logic, scenarios | PIL / two-board or CAN |
-| 03 | Battery Thermal Management | Hybrid Simulink + Stateflow, digital I/O | TCLab (default) or Lightbulb (supervised) |
-
-## Resource ladder (every example)
-Tier 0 MathWorks Onramp -> Tier 1 CTMS (University of Michigan) -> Tier 2 Official MathWorks example -> Tier 3 Agentic walkthrough (this repo)
+---
 
 ## Start here
-1. `docs/getting-started/first-steps-after-forking.md`
-2. `common/setup/README.md`
-3. Choose a path in `docs/paths/`
+- [First steps after forking](docs/getting-started/first-steps-after-forking.md)
+- [Environment & MCP setup](common/setup/README.md) ([pinned versions](common/setup/versions.md))
+- [MBD & the V-model (MIL / SIL / PIL / HIL)](docs/concepts/mbd-and-v-model.md)
+- [MCP and agents in MBD](docs/concepts/mcp-and-agents.md)
+- Choose a learning path: [Fresher](docs/paths/fresher.md) · [Controls Engineer](docs/paths/controls-engineer.md) · [Test / V&V](docs/paths/test-engineer.md) · [HIL Engineer](docs/paths/hil-engineer.md) · [Consultant / Architect](docs/paths/consultant.md)
 
-## Key project files
-- `project.md` - intent, scope, decisions (the design)
-- `plan.md` - versioned build plan and backlog
-- `agent.md` - rules for any AI agent working on this repository
+---
 
-## Content policy
-We link to CTMS and MathWorks resources. We do not copy their content or models.
-All models in this repository are our own.
+## Examples
+Every example follows the same 10-folder structure (`00-overview` through `09-evidence-pack` + `hardware/`):
+
+| # | Example | Focus | Hardware | Status |
+|---|---|---|---|---|
+| 00 | [RC Circuit warm-up](examples/00-warmup-rc-circuit/README.md) | First-order system, first hardware run | Arduino + RC circuit | Phases 01–04 + MIL CI live |
+| 01 | [Motor Control](examples/01-motor-control/README.md) | DC motor plant + PID speed control | Arduino + DC motor + encoder | Phases 01–04 + MIL CI live |
+| 02 | [Adaptive Cruise Control](examples/02-adaptive-cruise-control/README.md) | System-level mode logic, scenarios | PIL / two-board or CAN | Skeleton (V3) |
+| 03 | [Battery Thermal Management](examples/03-battery-thermal-mgmt/README.md) | Hybrid Simulink + Stateflow, digital I/O | TCLab (default) or Lightbulb (supervised) | Skeleton (V4) |
+
+Run all MATLAB/Simulink MIL tests locally with:
+```matlab
+buildtool test
+```
+
+---
+
+## Resource ladder (every example)
+`Tier 0` MathWorks Onramp → `Tier 1` CTMS (University of Michigan) → `Tier 2` Official MathWorks example → `Tier 3` Agentic walkthrough (this repo)
+
+---
+
+## Key project files & policy
+- [project.md](project.md) — intent, scope, and design decisions
+- [plan.md](plan.md) — versioned build plan (V1–V5) and backlog
+- [agent.md](agent.md) — rules for any AI agent working on this repository
+- **Licence:** [CC BY 4.0](LICENSE) for this repository's content. Third-party CTMS and MathWorks resources are linked, never copied.
