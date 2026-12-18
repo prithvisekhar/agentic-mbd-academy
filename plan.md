@@ -12,7 +12,7 @@ Status keys: [ ] to do, [~] in progress, [x] done.
 - [x] Choose repository content licence (CC BY 4.0)
 - [ ] Pin MATLAB release and agentic toolkit versions in `common/setup/versions.md`
 - [ ] Verify CTMS and MathWorks links; add "last verified" dates
-- [ ] 00 Warm-up: RC circuit model, MIL test, Arduino wiring guide
+- [x] 00 Warm-up: RC circuit model, MIL test, Arduino wiring guide
 - [ ] 01 Motor: requirements (both tracks), plant model, PID, MIL tests
 - [ ] First enable-in-fork test with a pilot learner
 

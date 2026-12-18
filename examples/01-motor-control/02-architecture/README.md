@@ -1,22 +1,33 @@
 # Architecture - 01 Motor Control
 
 ## Objective
-TODO: example-specific details.
+Define the closed-loop speed-control architecture separating the **PID Controller** from the **DC Motor Plant** subsystem so the controller can later target code generation (Phase 05) and SIL (Phase 06).
+
+- **Reference input:** `omega_ref` ($\text{rad/s}$, scalar double)
+- **Control command:** `V_cmd` ($\text{V}$, scalar double, controller output to plant)
+- **Plant output:** `omega` ($\text{rad/s}$, scalar double, rotor angular velocity)
+- **Plant states:** armature current $i$ ($\text{A}$, initial $0$) and rotor speed $\omega$ ($\text{rad/s}$, initial $0$)
+- **Coupled equations:**
+  - Electrical: $L \frac{di}{dt} = V_{\text{cmd}} - R i - K_e \omega$
+  - Mechanical: $J \frac{d\omega}{dt} = K_t i - b \omega$
 
 === "Traditional"
-    Sketch the architecture and create subsystems/interfaces manually.
+    1. Sketch the closed-loop block diagram with two clear subsystems: `PID Controller` and `DC Motor Plant`.
+    2. Document signal names, units, and Model Workspace parameters (`J`, `b`, `Ke`, `Kt`, `R`, `L`, `Kp`, `Ki`, `Kd`, `N`) in `traditional/architecture.md`.
 
 === "Agentic (MCP)"
-    Agent proposes architecture; you critique and approve.
+    1. Prompt your agent:
+       > "Propose a Simulink architecture for closed-loop DC motor speed control (`motor_speed`). Separate controller and plant into subsystems, list all signals with units, and specify solver settings. Do not build yet."
+    2. **Check for common agent pitfalls:** flattening plant and controller together (which blocks clean SIL replacement later), forgetting back-EMF feedback $K_e \omega$, or leaving out a derivative filter $N$ on the PID block.
 
 ## Human gate
-Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`).
+Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Approve the plant/controller boundary and parameter list before modelling.
 
 ## Validation evidence
-Architecture review checklist
+Architecture review checklist and subsystem boundary diagram in `traditional/` or `agentic/`.
 
 ## Key learning
-TODO: write after pilot run.
+Separating `PID Controller` and `DC Motor Plant` in Phase 02 is what makes Phase 06 SIL back-to-back testing possible without rewiring the harness.
 
 ## Resources
 See `../resources.yml`.

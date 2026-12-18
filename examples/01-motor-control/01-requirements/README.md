@@ -1,22 +1,34 @@
 # Requirements - 01 Motor Control
 
 ## Objective
-TODO: example-specific details.
+Define testable closed-loop speed-control requirements for a first-principles DC motor plant ($J = 0.01\,\text{kg}\cdot\text{m}^2$, $b = 0.1\,\text{N}\cdot\text{m}\cdot\text{s}$, $K = 0.01$, $R = 1\,\Omega$, $L = 0.5\,\text{H}$) with a unit step speed reference $\omega_{\text{ref}} = 1.0\,\text{rad/s}$.
+
+| ID | Requirement (shall statement) | Rationale | Verification method | Linked model element | Linked test |
+|---|---|---|---|---|---|
+| REQ-001 | For a $1.0\,\text{rad/s}$ step input from rest, motor speed $\omega(t)$ shall settle within $\pm 2\%$ of $\omega_{\text{ref}}$ in under $2.0\,\text{s}$. | Closed-loop response speed | Test (MIL) | `motor_speed/PID Controller` | `MotorControlMilTest/testSettlingTime` |
+| REQ-002 | Closed-loop overshoot for a $1.0\,\text{rad/s}$ step input shall be less than $5\%$. | Avoid mechanical/current stress | Test (MIL) | `motor_speed/PID Controller` | `MotorControlMilTest/testOvershoot` |
+| REQ-003 | Steady-state speed error at $t = 3.0\,\text{s}$ shall be less than $1\%$ of $\omega_{\text{ref}}$. | Integral action check | Test (MIL) | `motor_speed/PID Controller` | `MotorControlMilTest/testSteadyStateError` |
+| REQ-004 | With $\omega_{\text{ref}} = 0\,\text{rad/s}$ and zero initial states, $\omega(t)$ shall remain $0 \pm 10^{-6}\,\text{rad/s}$. | Zero-input equilibrium check | Test (MIL) | `motor_speed/DC Motor Plant` | `MotorControlMilTest/testZeroInput` |
 
 === "Traditional"
-    Write shall-statements by hand; link to model elements manually.
+    1. Copy `common/templates/requirement-template.md` into `traditional/requirements.md`.
+    2. Write `REQ-001` through `REQ-004` with explicit units (`rad/s`, `s`, `%`) and verification methods.
+    3. Map each requirement to the planned controller/plant subsystem and test case.
 
 === "Agentic (MCP)"
-    Agent drafts requirements and proposes links; you review and approve.
+    1. Copy `common/templates/requirement-template.md` into `agentic/requirements.md`.
+    2. Prompt your agent:
+       > "Draft 4 testable speed-control requirements for a DC motor (J=0.01, b=0.1, K=0.01, R=1, L=0.5) tracking a 1 rad/s step. Include settling time, overshoot, steady-state error, and zero-input checks. Wait for approval."
+    3. **Check for common agent pitfalls:** mixing RPM and rad/s without unit conversion, omitting initial conditions, or setting contradictory targets (e.g., 10 ms settling time with $L = 0.5\,\text{H}$ and no voltage limit).
 
 ## Human gate
-Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`).
+Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Confirm units (`rad/s`) and numeric tolerances are consistent across all 4 requirements.
 
 ## Validation evidence
-Requirements table + trace matrix
+Requirements table + trace matrix in `traditional/` or `agentic/`.
 
 ## Key learning
-TODO: write after pilot run.
+Always lock physical units (`rad/s` vs `RPM`) in Phase 01—unit mismatches are one of the most common errors when agents translate requirements into Simulink gains.
 
 ## Resources
 See `../resources.yml`.

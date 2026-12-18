@@ -1,22 +1,27 @@
 # Modelling - 01 Motor Control
 
 ## Objective
-First-principles DC motor model; PID speed controller; compare to CTMS design targets.
+Build the first-principles DC motor plant and PID speed controller in Simulink (`motor_speed.slx`) and tune `Kp`, `Ki`, `Kd` to meet `REQ-001` through `REQ-004`.
 
 === "Traditional"
-    Build plant and controller blocks; tune parameters by hand.
+    1. Create `motor_speed.slx` in `traditional/` with a `DC Motor Plant` subsystem implementing the electrical and mechanical differential equations.
+    2. Add a `PID Controller` block (`Form = Parallel`, `P = Kp`, `I = Ki`, `D = Kd`, `N = N`) driven by `omega_ref - omega`.
+    3. Define motor parameters (`J = 0.01`, `b = 0.1`, `Ke = 0.01`, `Kt = 0.01`, `R = 1`, `L = 0.5`) and initial PID gains (`Kp = 100`, `Ki = 200`, `Kd = 10`, `N = 100`) in the Model Workspace.
+    4. Simulate for `StopTime = 3` s and verify settling time, overshoot, and steady-state error.
 
 === "Agentic (MCP)"
-    Agent builds or modifies blocks and runs parameter sweeps; you approve each change.
+    1. You can use the reference builder script `build_motor_speed.m` in this folder or prompt your agent via MCP:
+       > "Build `motor_speed.slx` in `agentic/` with a `DC Motor Plant` subsystem (J=0.01, b=0.1, K=0.01, R=1, L=0.5) and a parallel PID controller (Kp=100, Ki=200, Kd=10, N=100). Run a 3 s step simulation and plot `omega`."
+    2. **Check for common agent pitfalls:** incorrect sign on back-EMF or viscous damping feedback (making the plant unstable), or tuning `Kp` so high that `V_cmd` is physically unrealistic without noting actuator limits.
 
 ## Human gate
-Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`).
+Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Inspect the `DC Motor Plant` subsystem wiring and closed-loop step response plot.
 
 ## Validation evidence
-Response vs spec plots
+Saved `motor_speed.slx` + step-response and control-effort plots.
 
 ## Key learning
-TODO: write after pilot run.
+Always inspect the internal plant feedback signs (back-EMF and damping must oppose motion/voltage) before trusting a closed-loop plot.
 
 ## Resources
 See `../resources.yml`.
