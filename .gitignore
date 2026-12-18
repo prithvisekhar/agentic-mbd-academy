@@ -18,5 +18,6 @@ code-coverage/
 # Docs build
 site/
 docs/examples/
+docs/common/
 .venv/
 __pycache__/

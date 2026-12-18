@@ -21,4 +21,4 @@ Learn Model-Based Design with MATLAB/Simulink across **MIL, SIL and HIL**, and c
 
 ## Start
 1. [First steps after forking](getting-started/first-steps-after-forking.md)
-2. Setup and licence check (see `common/setup` in the site)
+2. [Setup and licence check](common/setup/README.md)

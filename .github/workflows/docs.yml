@@ -3,6 +3,8 @@ name: Build and publish docs
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -26,12 +28,15 @@ jobs:
       - name: Sync walkthroughs from examples/ into docs/
         run: python scripts/sync_docs.py
       - run: mkdocs build   # TODO: switch to --strict once all links are verified
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
