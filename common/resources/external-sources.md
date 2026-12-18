@@ -12,6 +12,9 @@
 | Simulink Agentic Toolkit | https://www.mathworks.com/products/simulink-agentic-toolkit.html | Agentic track | 2026-11-30 |
 | MATLAB agentic AI hub | https://www.mathworks.com/products/agentic-ai.html | Agentic track | 2026-11-30 |
 | GitHub Actions for MATLAB | https://github.com/matlab-actions | CI | 2026-12-18 |
+| MATLAB MCP Server | https://github.com/matlab/matlab-mcp-server | Agentic track (MCP bridge) | 2026-12-18 |
+| Simulink Agentic Toolkit (GitHub) | https://github.com/matlab/simulink-agentic-toolkit | Agentic track (Simulink MCP tools & skills) | 2026-12-18 |
+| Agentic Toolkit Installer | https://github.com/matlab/agentic-toolkit-installer | Agentic track (CLI setup) | 2026-12-18 |
 | TCLab (APMonitor) | https://www.apmonitor.com/pdc/index.php/Main/ArduinoTemperatureControl | 03 option A | 2026-12-18 |
 
 Licence note: CTMS content belongs to its authors; MathWorks examples ship under the MathWorks licence.
