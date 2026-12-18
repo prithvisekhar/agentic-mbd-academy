@@ -2,7 +2,7 @@
 
 | Item | Version | Last verified | Notes |
 |---|---|---|---|
-| MATLAB / Simulink release | TODO | TODO | |
+| MATLAB / Simulink release | R2026b | 2026-12-18 | Verified in GitHub Actions MIL tests |
 | MATLAB MCP Server | TODO | TODO | Updated frequently |
 | MATLAB Agentic Toolkit | TODO | TODO | |
 | Simulink Agentic Toolkit | TODO | TODO | |

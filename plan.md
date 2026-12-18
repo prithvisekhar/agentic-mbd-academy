@@ -13,7 +13,7 @@ Status keys: [ ] to do, [~] in progress, [x] done.
 - [ ] Pin MATLAB release and agentic toolkit versions in `common/setup/versions.md`
 - [ ] Verify CTMS and MathWorks links; add "last verified" dates
 - [x] 00 Warm-up: RC circuit model, MIL test, Arduino wiring guide
-- [ ] 01 Motor: requirements (both tracks), plant model, PID, MIL tests
+- [x] 01 Motor: requirements (both tracks), plant model, PID, MIL tests
 - [ ] First enable-in-fork test with a pilot learner
 
 **Exit criteria:** site live; CI green; one learner completes 00 and 01 phases 01-04.
@@ -51,3 +51,4 @@ Status keys: [ ] to do, [~] in progress, [x] done.
 
 ## Change log
 - V1 (2026-11-30): skeleton created.
+- V1 (2026-12-18): GitHub Pages live, CC BY 4.0 licence added, Example 00 & Example 01 (Phases 01-04 + Simulink MIL tests) passing on MATLAB R2026b CI.

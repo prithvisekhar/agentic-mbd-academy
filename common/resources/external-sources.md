@@ -11,7 +11,7 @@
 | MathWorks EV BTMS example | https://www.mathworks.com/help/hydro/ug/ev-battery-cooling.html | 03 Tier 2 | 2026-11-30 |
 | Simulink Agentic Toolkit | https://www.mathworks.com/products/simulink-agentic-toolkit.html | Agentic track | 2026-11-30 |
 | MATLAB agentic AI hub | https://www.mathworks.com/products/agentic-ai.html | Agentic track | 2026-11-30 |
-| GitHub Actions for MATLAB | https://github.com/matlab-actions | CI | 2026-11-30 |
-| TCLab (APMonitor) | https://www.apmonitor.com/pdc/index.php/Main/ArduinoTemperatureControl | 03 option A | 2026-11-30 |
+| GitHub Actions for MATLAB | https://github.com/matlab-actions | CI | 2026-12-18 |
+| TCLab (APMonitor) | https://www.apmonitor.com/pdc/index.php/Main/ArduinoTemperatureControl | 03 option A | 2026-12-18 |
 
 Licence note: CTMS content belongs to its authors; MathWorks examples ship under the MathWorks licence.
