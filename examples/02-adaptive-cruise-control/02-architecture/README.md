@@ -19,4 +19,4 @@ Architecture review checklist
 TODO: write after pilot run.
 
 ## Resources
-See `../resources.yml`.
+See [external sources](../../../common/resources/external-sources.md).

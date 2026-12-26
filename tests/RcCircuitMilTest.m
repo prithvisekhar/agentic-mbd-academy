@@ -48,12 +48,11 @@ classdef RcCircuitMilTest < matlab.unittest.TestCase
         end
 
         function testSteadyState(tc)
-            % REQ-002: V_c(5*tau) within +/- 2% of V_in (analytical: 1 - exp(-5))
+            % REQ-002: V_c(5*tau) within +/- 2% of V_in
             tau = tc.R * tc.C;
             out = sim(tc.ModelName, 'StopTime', num2str(5 * tau));
             vcEnd = out.yout(end, 1);
-            expected = tc.V_in * (1 - exp(-5));
-            tc.verifyEqual(vcEnd, expected, 'AbsTol', 0.02 * tc.V_in, ...
+            tc.verifyEqual(vcEnd, tc.V_in, 'AbsTol', 0.02 * tc.V_in, ...
                 'REQ-002 failed: V_c(5*tau) did not settle within tolerance.');
         end
 

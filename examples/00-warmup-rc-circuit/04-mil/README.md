@@ -6,7 +6,7 @@ Verify `rc_plant` against `REQ-001`, `REQ-002`, and `REQ-003` using automated Mo
 === "Traditional"
     1. Write a `matlab.unittest.TestCase` (or Simulink Test) suite covering:
        - `testTimeConstant`: $V_c(\tau) \approx 5(1 - e^{-1}) \pm 0.1\,\text{V}$
-       - `testSteadyState`: $V_c(5\tau) \approx 5(1 - e^{-5}) \pm 0.1\,\text{V}$
+       - `testSteadyState`: $V_c(5\tau) = V_{\text{in}} \pm 2\%$ (4.90 to 5.10 V)
        - `testZeroInput`: $V_c(t) = 0 \pm 10^{-3}\,\text{V}$ when $V_{\text{in}} = 0$
     2. Run `buildtool test` in MATLAB and save the test report.
 
@@ -26,4 +26,4 @@ Passing `buildtool test` output / CI green badge for `RcCircuitMilTest`.
 Testing steady-state alone (`REQ-002`) cannot catch a wrong `R*C` value—you must test the dynamic time constant (`REQ-001`) as well.
 
 ## Resources
-See `../resources.yml`.
+See [external sources](../../../common/resources/external-sources.md).

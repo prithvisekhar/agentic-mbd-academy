@@ -28,4 +28,4 @@ Architecture review checklist and block-diagram sketch in `traditional/` or `age
 Locking signal names, units, and sign conventions in Phase 02 prevents silent wiring bugs in Phase 03.
 
 ## Resources
-See `../resources.yml`.
+See [external sources](../../../common/resources/external-sources.md).

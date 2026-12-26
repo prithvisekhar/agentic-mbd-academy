@@ -31,4 +31,4 @@ Requirements table + trace matrix in `traditional/` or `agentic/`.
 Always lock physical units (`rad/s` vs `RPM`) in Phase 01—unit mismatches are one of the most common errors when agents translate requirements into Simulink gains.
 
 ## Resources
-See `../resources.yml`.
+See [external sources](../../../common/resources/external-sources.md).

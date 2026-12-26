@@ -10,7 +10,7 @@ Build the first-principles DC motor plant and PID speed controller in Simulink (
     4. Simulate for `StopTime = 3` s and verify settling time, overshoot, and steady-state error.
 
 === "Agentic (MCP)"
-    1. You can use the reference builder script `build_motor_speed.m` in this folder or prompt your agent via MCP:
+    1. You can use the reference builder script [`build_motor_speed.m`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/main/examples/01-motor-control/03-modelling/build_motor_speed.m) or prompt your agent via MCP:
        > "Build `motor_speed.slx` in `agentic/` with a `DC Motor Plant` subsystem (J=0.01, b=0.1, K=0.01, R=1, L=0.5) and a parallel PID controller (Kp=100, Ki=200, Kd=10, N=100). Run a 3 s step simulation and plot `omega`."
     2. **Check for common agent pitfalls:** incorrect sign on back-EMF or viscous damping feedback (making the plant unstable), or tuning `Kp` so high that `V_cmd` is physically unrealistic without noting actuator limits.
 
@@ -24,4 +24,4 @@ Saved `motor_speed.slx` + step-response and control-effort plots.
 Always inspect the internal plant feedback signs (back-EMF and damping must oppose motion/voltage) before trusting a closed-loop plot.
 
 ## Resources
-See `../resources.yml`.
+See [external sources](../../../common/resources/external-sources.md).

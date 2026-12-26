@@ -19,4 +19,4 @@ Equivalence within tolerance
 TODO: write after pilot run.
 
 ## Resources
-See `../resources.yml`.
+See [external sources](../../../common/resources/external-sources.md).

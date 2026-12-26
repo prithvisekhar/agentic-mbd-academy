@@ -23,4 +23,4 @@ Passing `buildtool test` output / CI green badge for `MotorControlMilTest`.
 Proving a test fails when integral action is disabled (`Ki = 0`) confirms the test actually guards `REQ-003`.
 
 ## Resources
-See `../resources.yml`.
+See [external sources](../../../common/resources/external-sources.md).
