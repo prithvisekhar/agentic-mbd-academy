@@ -21,3 +21,5 @@ docs/examples/
 docs/common/
 .venv/
 __pycache__/
+# Local secrets
+.env

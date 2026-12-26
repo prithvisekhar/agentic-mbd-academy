@@ -10,7 +10,7 @@ Build the first-order RC plant model $\dot{V}_c = \frac{V_{\text{in}} - V_c}{RC}
     4. Run the simulation and inspect `V_c` at $t = 1\,\text{s}$ ($\approx 3.16\,\text{V}$) and $t = 5\,\text{s}$ ($\approx 4.97\,\text{V}$).
 
 === "Agentic (MCP)"
-    1. You can use the reference builder script `build_rc_plant.m` in this folder or ask your agent via MCP:
+    1. You can use the reference builder script [`build_rc_plant.m`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/main/examples/00-warmup-rc-circuit/03-modelling/build_rc_plant.m) or ask your agent via MCP:
        > "Build `rc_plant.slx` in `agentic/` implementing V_c' = (V_in - V_c)/(R*C) with R = 10e3, C = 100e-6, V_in = 5 V step at t = 0, and StopTime = 5 s. Show me the block connections and plot V_c vs the analytical solution."
     2. **Check for common agent pitfalls:** agent hardcoding `0.1` instead of `1/(R*C)` (making parameter sweeps impossible) or forgetting to close/save the model cleanly.
 
@@ -24,4 +24,4 @@ Saved `rc_plant.slx` + response vs analytical curve plot.
 Parameterising `R` and `C` rather than hardcoding `1/(RC)` keeps the model reusable for component-tolerance sweeps and hardware calibration.
 
 ## Resources
-See `../resources.yml`.
+See [external sources](../../../common/resources/external-sources.md).

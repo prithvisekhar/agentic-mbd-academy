@@ -30,4 +30,4 @@ Architecture review checklist and subsystem boundary diagram in `traditional/` o
 Separating `PID Controller` and `DC Motor Plant` in Phase 02 is what makes Phase 06 SIL back-to-back testing possible without rewiring the harness.
 
 ## Resources
-See `../resources.yml`.
+See [external sources](../../../common/resources/external-sources.md).

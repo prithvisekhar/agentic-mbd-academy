@@ -30,4 +30,4 @@ Requirements table + trace matrix in `traditional/` or `agentic/`.
 A requirement without an explicit initial condition and numeric tolerance cannot be turned into an automated pass/fail MIL test.
 
 ## Resources
-See `../resources.yml`.
+See [external sources](../../../common/resources/external-sources.md).
