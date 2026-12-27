@@ -30,6 +30,17 @@ classdef StarterTest < matlab.unittest.TestCase
             tc.verifyInterface(starter);
         end
 
+        function scriptKeepsUnsavedWork(tc, starter)
+            tc.applyFixture(matlab.unittest.fixtures.PathFixture(tc.folder(starter)));
+            out = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture);
+            new_system(starter.model);
+            tc.addTeardown(@close_system, starter.model, 0);
+            add_block('simulink/Sinks/Terminator', [starter.model '/MyWork']);
+
+            tc.verifyError(@() feval(['build_' starter.model], out.Folder), 'starter:unsavedModel');
+            tc.verifyTrue(bdIsLoaded(starter.model));
+        end
+
         function untouchedStarterDoesNotPass(tc, starter)
             tc.applyFixture(matlab.unittest.fixtures.EnvironmentVariableFixture( ...
                 'MODEL_DIR', tc.folder(starter)));
