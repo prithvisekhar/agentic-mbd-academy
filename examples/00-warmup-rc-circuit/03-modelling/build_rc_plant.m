@@ -24,6 +24,12 @@ end
 
 new_system(modelName);
 
+% Filled before any block is added, so block parameters never resolve from the base workspace.
+mdlWks = get_param(modelName, 'ModelWorkspace');
+mdlWks.assignin('R', R);
+mdlWks.assignin('C', C);
+mdlWks.assignin('V_in', V_in);
+
 add_block('simulink/Sources/Step', [modelName '/Step'], ...
     'Time', '0', 'Before', '0', 'After', 'V_in', ...
     'Position', [60, 80, 90, 110]);
@@ -43,11 +49,6 @@ add_line(modelName, 'Subtract/1', 'Gain/1');
 add_line(modelName, 'Gain/1', 'Integrator/1');
 add_line(modelName, 'Integrator/1', 'V_c/1');
 add_line(modelName, 'Integrator/1', 'Subtract/2', 'autorouting', 'on');
-
-mdlWks = get_param(modelName, 'ModelWorkspace');
-mdlWks.assignin('R', R);
-mdlWks.assignin('C', C);
-mdlWks.assignin('V_in', V_in);
 
 set_param(modelName, ...
     'SolverType', 'Variable-step', ...

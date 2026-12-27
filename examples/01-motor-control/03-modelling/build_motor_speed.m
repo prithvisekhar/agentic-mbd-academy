@@ -37,6 +37,12 @@ end
 
 new_system(modelName);
 
+% Filled before any block is added, so block parameters never resolve from the base workspace.
+mdlWks = get_param(modelName, 'ModelWorkspace');
+for k = 1:numel(fields)
+    mdlWks.assignin(fields{k}, params.(fields{k}));
+end
+
 add_block('simulink/Sources/Step', [modelName '/Step'], ...
     'Time', '0', 'Before', '0', 'After', 'omega_ref', ...
     'Position', [40, 90, 70, 120]);
@@ -101,11 +107,6 @@ add_line(modelName, 'Error/1', 'PID Controller/1');
 add_line(modelName, 'PID Controller/1', 'DC Motor Plant/1');
 add_line(modelName, 'DC Motor Plant/1', 'omega/1');
 add_line(modelName, 'DC Motor Plant/1', 'Error/2', 'autorouting', 'on');
-
-mdlWks = get_param(modelName, 'ModelWorkspace');
-for k = 1:numel(fields)
-    mdlWks.assignin(fields{k}, params.(fields{k}));
-end
 
 set_param(modelName, ...
     'SolverType', 'Variable-step', ...
