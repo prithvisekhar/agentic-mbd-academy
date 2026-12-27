@@ -1,15 +1,15 @@
 # MIL testing - 01 Motor Control
 
 ## Objective
-Verify `motor_speed` against `REQ-001` (settling time < 2.0 s), `REQ-002` (overshoot < 5%), `REQ-003` (steady-state error < 1%), and `REQ-004` (zero-input) using automated MIL tests (`buildtool test`).
+Verify `motor_speed` against `REQ-001` (settling time < 2.0 s), `REQ-002` (overshoot < 5%), `REQ-003` (steady-state error < 1%), `REQ-004` (zero-input), and `REQ-005` ($\lvert V_{\text{cmd}} \rvert \le 12$ V) using automated MIL tests (`buildtool test`).
 
 === "Traditional"
-    1. Write a `matlab.unittest.TestCase` (or Simulink Test) suite checking settling time, overshoot, steady-state error, and zero-input response.
+    1. Write a `matlab.unittest.TestCase` (or Simulink Test) suite checking settling time, overshoot, steady-state error, zero-input response, and the voltage limit.
     2. Run `buildtool test` in MATLAB and archive the test results.
 
 === "Agentic (MCP)"
     1. Prompt your agent:
-       > "Write MIL tests for REQ-001 to REQ-004 on `motor_speed`. First run them with `Ki = 0` to confirm `testSteadyStateError` fails, then restore `Ki = 200` and rerun `buildtool test`."
+       > "Write MIL tests for REQ-001 to REQ-005 on `motor_speed`. First run them with `Ki = 0` to confirm `testSteadyStateError` fails, then restore `Ki = 200` and rerun `buildtool test`."
     2. **Check for common agent pitfalls:** agent testing only final value without checking overshoot/settling time, or relaxing tolerance instead of fixing controller gains.
     3. Compare with the repo's CI test in `tests/MotorControlMilTest.m`.
 
@@ -17,7 +17,7 @@ Verify `motor_speed` against `REQ-001` (settling time < 2.0 s), `REQ-002` (overs
 The repo's CI builds the reference model, so a green badge says nothing about your work. To test yours:
 
 1. Save it as `motor_speed.slx` in your `03-modelling/traditional/` or `03-modelling/agentic/` folder.
-2. Make the motor speed its first root Outport, and define `omega_ref` in the model workspace.
+2. Make the motor speed its first root Outport and `V_cmd` its second, and define `omega_ref` in the model workspace.
 3. Close the model, then run from the repository root (use `agentic` for that track):
 
 ```matlab
@@ -27,7 +27,7 @@ setenv('MODEL_DIR', '')
 ```
 
 ## Human gate
-Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Confirm all 4 requirements are verified without relaxed tolerances.
+Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Confirm all 5 requirements are verified without relaxed tolerances.
 
 ## Validation evidence
 Passing `MotorControlMilTest` output with `MODEL_DIR` set to your model folder.
