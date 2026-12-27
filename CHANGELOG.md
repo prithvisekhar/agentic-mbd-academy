@@ -7,3 +7,4 @@
 - Pinned the MIL runner to ubuntu-24.04.
 - MIL tests can check a learner model through `MODEL_DIR`.
 - Motor controller limited to 12 V with anti-windup (REQ-005).
+- Exercise (`main`) and solution branches, with starter files for examples 00 and 01.

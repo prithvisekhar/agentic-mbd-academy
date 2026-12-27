@@ -12,15 +12,19 @@ Define testable closed-loop speed-control requirements for a first-principles DC
 | REQ-005 | The voltage command shall satisfy $\lvert V_{\text{cmd}} \rvert \le 12\,\text{V}$ at all times. | Actuator limit (assumed 12 V supply until the motor is chosen) | Test (MIL) | `motor_speed/PID Controller` | `MotorControlMilTest/testActuatorLimit` |
 
 === "Traditional"
-    1. Copy `common/templates/requirement-template.md` into `traditional/requirements.md`.
+    1. Open the blank template `traditional/requirements.md`.
     2. Write `REQ-001` through `REQ-005` with explicit units (`rad/s`, `s`, `%`) and verification methods.
     3. Map each requirement to the planned controller/plant subsystem and test case.
 
 === "Agentic (MCP)"
-    1. Copy `common/templates/requirement-template.md` into `agentic/requirements.md`.
+    1. Open the blank template `agentic/requirements.md`.
     2. Prompt your agent:
        > "Draft 5 testable speed-control requirements for a DC motor (J=0.01, b=0.1, K=0.01, R=1, L=0.5) tracking a 1 rad/s step. Include settling time, overshoot, steady-state error, zero-input checks, and a 12 V limit on the voltage command. Wait for approval."
     3. **Check for common agent pitfalls:** mixing RPM and rad/s without unit conversion, omitting initial conditions, or setting contradictory targets (e.g., 10 ms settling time with $L = 0.5\,\text{H}$ and no voltage limit).
+
+## Files
+- **Starter:** [`traditional/requirements.md`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/main/examples/01-motor-control/01-requirements/traditional/requirements.md) or [`agentic/requirements.md`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/main/examples/01-motor-control/01-requirements/agentic/requirements.md)
+- **Solution** (open after your own attempt): [`requirements.md`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/solution/examples/01-motor-control/01-requirements/traditional/requirements.md)
 
 ## Human gate
 Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Confirm units (`rad/s`) and numeric tolerances are consistent across all 5 requirements.

@@ -9,17 +9,22 @@ classdef MotorControlMilTest < matlab.unittest.TestCase
 
     methods (TestClassSetup)
         function addModellingFolderToPath(tc)
-            modellingDir = fullfile(fileparts(mfilename('fullpath')), ...
-                '..', 'examples', '01-motor-control', '03-modelling');
-            tc.applyFixture(matlab.unittest.fixtures.PathFixture(modellingDir));
+            solutionDir = fullfile(fileparts(mfilename('fullpath')), ...
+                '..', 'examples', '01-motor-control', '03-modelling', 'solution');
+            if isfolder(solutionDir)
+                tc.applyFixture(matlab.unittest.fixtures.PathFixture(solutionDir));
+            end
         end
     end
 
     methods (TestMethodSetup)
         function loadModel(tc)
-            % MODEL_DIR set: judge the learner's model there. Unset: build the reference.
+            % MODEL_DIR set: judge the learner's model there. Unset: build the solution,
+            % which only exists on the solution branch.
             modelDir = getenv('MODEL_DIR');
             if isempty(modelDir)
+                tc.assumeTrue(exist('build_motor_speed', 'file') == 2 && isempty(getenv('MBD_NO_SOLUTION')), ...
+                    'Not attempted: set MODEL_DIR to your model folder.');
                 folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture);
                 build_motor_speed(folder.Folder);
             else

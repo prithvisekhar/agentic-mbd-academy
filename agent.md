@@ -14,6 +14,7 @@ If your agent reads `CLAUDE.md` or `AGENTS.md`, point it to this file.
 The rules below apply to both, unless marked.
 
 ## 3. Hard rules
+- **Branches.** `main` holds exercises, `solution` holds answers. Change `main` first, then merge it into `solution`. Use merge commits (never squash or rebase, for pull requests into `main` too); on conflict keep the `solution` side of answer files. Never put solution files on `main`, and do not read the `solution` branch while helping a learner.
 - **Review reports stay private.** This repo is public: keep analysis and review reports outside it.
 - **No fabrication.** Do not invent results, figures, versions, links or citations. If unsure, write `TODO(verify): ...`.
 - **No copying third-party content.** Link to CTMS and MathWorks; never commit their pages, models or images.

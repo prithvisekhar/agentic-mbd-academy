@@ -39,6 +39,18 @@ classdef LearnerModelTest < matlab.unittest.TestCase
             tc.verifyTrue(all([results.Passed]));
         end
 
+        function noModelAndNoSolutionIsSkipped(tc)
+            % MBD_NO_SOLUTION stands in for the exercise branch, which has no solution folder.
+            tc.applyFixture(matlab.unittest.fixtures.EnvironmentVariableFixture( ...
+                'MBD_NO_SOLUTION', '1'));
+            for suite = {'MotorControlMilTest.m', 'RcCircuitMilTest.m'}
+                results = tc.runSuite(suite{1}, '');
+
+                tc.verifyTrue(all([results.Incomplete]));
+                tc.verifyFalse(any([results.Failed]));
+            end
+        end
+
         function missingModelFailsInsteadOfUsingReference(tc)
             results = tc.runSuite('MotorControlMilTest.m', tc.emptyModelDir());
 
@@ -76,8 +88,10 @@ classdef LearnerModelTest < matlab.unittest.TestCase
         end
 
         function addModellingPath(tc, example)
-            tc.applyFixture(matlab.unittest.fixtures.PathFixture(fullfile( ...
-                fileparts(mfilename('fullpath')), '..', 'examples', example, '03-modelling')));
+            folder = fullfile(fileparts(mfilename('fullpath')), '..', 'examples', ...
+                example, '03-modelling', 'solution');
+            tc.assumeTrue(isfolder(folder), 'Needs the solution builders (solution branch).');
+            tc.applyFixture(matlab.unittest.fixtures.PathFixture(folder));
         end
 
         function results = runSuite(tc, file, modelDir)

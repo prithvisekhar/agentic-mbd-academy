@@ -53,3 +53,4 @@ Status keys: [ ] to do, [~] in progress, [x] done.
 - V1 (2026-11-30): skeleton created.
 - V1 (2026-12-18): GitHub Pages live, CC BY 4.0 licence added, Example 00 & Example 01 (Phases 01-04 + Simulink MIL tests) passing on MATLAB R2026b CI.
 - V1 (2026-12-27): 00 and 01 set back to in progress (review gates and evidence not recorded); mains option removed; CI runner pinned.
+- V1 (2026-12-27): exercise and solution branches; starters for 00 and 01 phases 01-04.

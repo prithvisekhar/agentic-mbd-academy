@@ -20,6 +20,10 @@ Define the closed-loop speed-control architecture separating the **PID Controlle
        > "Propose a Simulink architecture for closed-loop DC motor speed control (`motor_speed`). Separate controller and plant into subsystems, list all signals with units, and specify solver settings. Do not build yet."
     2. **Check for common agent pitfalls:** flattening plant and controller together (which blocks clean SIL replacement later), forgetting back-EMF feedback $K_e \omega$, or leaving out a derivative filter $N$ on the PID block.
 
+## Files
+- **Starter:** [`traditional/architecture.md`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/main/examples/01-motor-control/02-architecture/traditional/architecture.md) or [`agentic/architecture.md`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/main/examples/01-motor-control/02-architecture/agentic/architecture.md)
+- **Solution** (open after your own attempt): [`architecture.md`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/solution/examples/01-motor-control/02-architecture/traditional/architecture.md)
+
 ## Human gate
 Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Approve the plant/controller boundary and parameter list before modelling.
 
