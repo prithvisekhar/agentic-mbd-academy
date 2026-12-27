@@ -3,8 +3,8 @@ classdef SolutionTest < matlab.unittest.TestCase
 
     properties (TestParameter)
         solution = struct( ...
-            'rc', {{'00-warmup-rc-circuit', 'RcCircuitMilTest.m'}}, ...
-            'motor', {{'01-motor-control', 'MotorControlMilTest.m'}});
+            'rc', {{'00-warmup-rc-circuit', 'RcCircuitMilTest.m', 'rc_plant'}}, ...
+            'motor', {{'01-motor-control', 'MotorControlMilTest.m', 'motor_speed'}});
     end
 
     methods (Test)
@@ -16,6 +16,19 @@ classdef SolutionTest < matlab.unittest.TestCase
             results = runtests(fullfile(tests, solution{2}));
 
             tc.verifyTrue(all([results.Passed]));
+        end
+
+        function builderKeepsUnsavedWork(tc, solution)
+            folder = fullfile(fileparts(mfilename('fullpath')), '..', 'examples', solution{1}, '03-modelling', 'solution');
+            model = solution{3};
+            tc.applyFixture(matlab.unittest.fixtures.PathFixture(folder));
+            out = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture);
+            new_system(model);
+            tc.addTeardown(@close_system, model, 0);
+            add_block('simulink/Sinks/Terminator', [model '/MyWork']);
+
+            tc.verifyError(@() feval(['build_' model], out.Folder), 'solution:unsavedModel');
+            tc.verifyTrue(bdIsLoaded(model));
         end
     end
 end
