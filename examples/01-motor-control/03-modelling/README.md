@@ -24,18 +24,24 @@ copyfile('examples/01-motor-control/03-modelling/starter/motor_speed.slx', 'exam
 open_system('examples/01-motor-control/03-modelling/traditional/motor_speed.slx')
 ```
 
-**MATLAB option** - write the builder script. Complete the `TODO` steps, then run it.
+**MATLAB option** - write the builder script. Copy the starter once:
 
 ```matlab
 copyfile('examples/01-motor-control/03-modelling/starter/build_motor_speed.m', 'examples/01-motor-control/03-modelling/traditional/')
+edit examples/01-motor-control/03-modelling/traditional/build_motor_speed.m
+```
+
+Complete the `TODO` steps, then build (and rebuild after each edit) and open the result:
+
+```matlab
 cd examples/01-motor-control/03-modelling/traditional
-edit build_motor_speed
 build_motor_speed
+open_system('motor_speed')
 cd ../../../..
 ```
 
 !!! warning
-    The script rewrites `motor_speed.slx` in its folder. Use one option per folder, or you will overwrite a model you drew.
+    Run `copyfile` only once: it replaces your file without asking. The script also rewrites `motor_speed.slx` in its folder, so use one option per folder.
 
 - **Starter:** [`starter/`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/main/examples/01-motor-control/03-modelling/starter)
 - **Check your work:** see [MIL testing](../04-mil/README.md).

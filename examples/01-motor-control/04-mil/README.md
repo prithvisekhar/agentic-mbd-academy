@@ -9,7 +9,7 @@ Verify `motor_speed` against `REQ-001` (settling time < 2.0 s), `REQ-002` (overs
 
 === "Agentic (MCP)"
     1. Prompt your agent:
-       > "Write MIL tests for REQ-001 to REQ-005 on `motor_speed`. First run them with `Ki = 0` to confirm `testSteadyStateError` fails, then restore `Ki = 200` and rerun `buildtool test`."
+       > "Write MIL tests for REQ-001 to REQ-005 on `motor_speed`. First run them with `Ki = 0` to confirm `testSteadyStateError` fails, then restore `Ki = 200` and rerun. Set `MODEL_DIR` to my model folder and report any skipped tests."
     2. **Check for common agent pitfalls:** agent testing only final value without checking overshoot/settling time, or relaxing tolerance instead of fixing controller gains.
     3. Compare with the repo's CI test in `tests/MotorControlMilTest.m`.
 
@@ -21,6 +21,7 @@ On `main` the MIL tests are skipped until you point `MODEL_DIR` at your model, a
 3. Close the model, then run from the repository root (use `agentic` for that track):
 
 ```matlab
+if bdIsLoaded('motor_speed'), close_system('motor_speed'), end  % stops with an error if you have unsaved changes
 setenv('MODEL_DIR', fullfile(pwd, 'examples', '01-motor-control', '03-modelling', 'traditional'))
 runtests('tests/MotorControlMilTest.m')
 setenv('MODEL_DIR', '')
