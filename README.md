@@ -8,6 +8,8 @@
 
 A forkable, self-paced learning project for engineers building capability in **agentic Model-Based Design (MBD)** across **MIL, SIL, PIL, and HIL**—comparing a **Traditional Simulink workflow** side by side with an **Agentic workflow using MCP** in every phase.
 
+> **Available today: examples 00 and 01, phases 01-04 (requirements to MIL). Everything else is planned.**
+
 ---
 
 ## How it works
@@ -36,7 +38,7 @@ Every example follows the same 10-folder structure (`00-overview` through `09-ev
 | 00 | [RC Circuit warm-up](examples/00-warmup-rc-circuit/README.md) | First-order system, first hardware run | Arduino + RC circuit | Phases 01–04 + MIL CI live |
 | 01 | [Motor Control](examples/01-motor-control/README.md) | DC motor plant + PID speed control | Arduino + DC motor + encoder | Phases 01–04 + MIL CI live |
 | 02 | [Adaptive Cruise Control](examples/02-adaptive-cruise-control/README.md) | System-level mode logic, scenarios | PIL / two-board or CAN | Skeleton (V3) |
-| 03 | [Battery Thermal Management](examples/03-battery-thermal-mgmt/README.md) | Hybrid Simulink + Stateflow, digital I/O | TCLab (default) or Lightbulb (supervised) | Skeleton (V4) |
+| 03 | [Battery Thermal Management](examples/03-battery-thermal-mgmt/README.md) | Hybrid Simulink + Stateflow, digital I/O | TCLab | Skeleton (V4) |
 
 Run all MATLAB/Simulink MIL tests locally with:
 ```matlab

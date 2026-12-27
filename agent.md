@@ -14,6 +14,7 @@ If your agent reads `CLAUDE.md` or `AGENTS.md`, point it to this file.
 The rules below apply to both, unless marked.
 
 ## 3. Hard rules
+- **Review reports stay private.** This repo is public: keep analysis and review reports outside it.
 - **No fabrication.** Do not invent results, figures, versions, links or citations. If unsure, write `TODO(verify): ...`.
 - **No copying third-party content.** Link to CTMS and MathWorks; never commit their pages, models or images.
 - **No anonymisation gaps.** Never name a real customer or client. Run a name scan before every commit.

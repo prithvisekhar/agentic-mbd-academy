@@ -2,4 +2,4 @@
 - This project is **not** a certified functional-safety process.
 - ISO 26262 awareness: tool confidence, traceability, verification evidence.
 - **Hardware rule:** agents never drive real hardware. A human runs every HIL session.
-- **Mains rule:** the Lightbulb option uses AC power. Supervised labs only.
+- **Mains rule:** no mains-voltage rigs. Use low-voltage DC hardware only.

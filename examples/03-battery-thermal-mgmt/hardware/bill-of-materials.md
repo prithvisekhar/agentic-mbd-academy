@@ -1,6 +1,6 @@
 # Bill of materials
 
-HIL setup: TCLab (DC, default) or Lightbulb rig (AC, supervised only)
+HIL setup: TCLab (low-voltage DC)
 
 | Item | Qty | Notes |
 |---|---|---|

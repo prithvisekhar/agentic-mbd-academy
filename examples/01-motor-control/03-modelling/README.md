@@ -12,7 +12,7 @@ Build the first-principles DC motor plant and PID speed controller in Simulink (
 === "Agentic (MCP)"
     1. You can use the reference builder script [`build_motor_speed.m`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/main/examples/01-motor-control/03-modelling/build_motor_speed.m) or prompt your agent via MCP:
        > "Build `motor_speed.slx` in `agentic/` with a `DC Motor Plant` subsystem (J=0.01, b=0.1, K=0.01, R=1, L=0.5) and a parallel PID controller (Kp=100, Ki=200, Kd=10, N=100). Run a 3 s step simulation and plot `omega`."
-    2. **Check for common agent pitfalls:** incorrect sign on back-EMF or viscous damping feedback (making the plant unstable), or tuning `Kp` so high that `V_cmd` is physically unrealistic without noting actuator limits.
+    2. **Check for common agent pitfalls:** incorrect sign on viscous damping feedback (the plant alone becomes unstable, but the PID loop can hide it) or on back-EMF (small effect with these parameters and not caught by the current tests, so check the sign by inspection), or tuning `Kp` so high that `V_cmd` is physically unrealistic without noting actuator limits.
 
 ## Human gate
 Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Inspect the `DC Motor Plant` subsystem wiring and closed-loop step response plot.

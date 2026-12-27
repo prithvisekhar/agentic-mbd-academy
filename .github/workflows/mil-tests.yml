@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   mil:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # env:
     #   MLM_LICENSE_TOKEN: ${{ secrets.MLM_LICENSE_TOKEN }}   # uncomment for private repos
     steps:

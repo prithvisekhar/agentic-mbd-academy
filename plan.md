@@ -12,8 +12,8 @@ Status keys: [ ] to do, [~] in progress, [x] done.
 - [x] Choose repository content licence (CC BY 4.0)
 - [ ] Pin MATLAB release and agentic toolkit versions in `common/setup/versions.md`
 - [ ] Verify CTMS and MathWorks links; add "last verified" dates
-- [x] 00 Warm-up: RC circuit model, MIL test, Arduino wiring guide
-- [x] 01 Motor: requirements (both tracks), plant model, PID, MIL tests
+- [~] 00 Warm-up: RC circuit model, MIL test, Arduino wiring guide
+- [~] 01 Motor: requirements (both tracks), plant model, PID, MIL tests
 - [ ] First enable-in-fork test with a pilot learner
 
 **Exit criteria:** site live; CI green; one learner completes 00 and 01 phases 01-04.
@@ -35,7 +35,7 @@ Status keys: [ ] to do, [~] in progress, [x] done.
 ## V4 - Battery Thermal Management
 - [ ] Own Stateflow chart: Off / Cooling / Heating / Fault with hysteresis
 - [ ] Digital I/O mapping: heater, fan or pump outputs; fault input
-- [ ] TCLab HIL guide (default); Lightbulb supervised option with safety page
+- [ ] TCLab HIL guide
 - [ ] Optional Tier 2: Simscape Battery coolant control comparison
 
 ## V5 - Paths, capstone and dashboard
@@ -52,3 +52,4 @@ Status keys: [ ] to do, [~] in progress, [x] done.
 ## Change log
 - V1 (2026-11-30): skeleton created.
 - V1 (2026-12-18): GitHub Pages live, CC BY 4.0 licence added, Example 00 & Example 01 (Phases 01-04 + Simulink MIL tests) passing on MATLAB R2026b CI.
+- V1 (2026-12-27): 00 and 01 set back to in progress (review gates and evidence not recorded); mains option removed; CI runner pinned.
