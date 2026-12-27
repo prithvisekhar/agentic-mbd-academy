@@ -15,6 +15,7 @@ if bdIsLoaded(modelName)
     close_system(modelName, 0);
 end
 new_system(modelName);
+closeModel = onCleanup(@() close_system(modelName, 0)); % also after an error in a TODO step
 
 % Parameters live in the model workspace. Keep these names: the tests use them.
 mdlWks = get_param(modelName, 'ModelWorkspace');
