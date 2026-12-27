@@ -33,9 +33,32 @@ classdef LearnerModelTest < matlab.unittest.TestCase
 
             tc.verifyFalse(any([results.Passed]));
         end
+
+        function buildersIgnoreBaseWorkspaceVariables(tc)
+            % A learner's own R or C must not leak into the reference models.
+            tc.addModellingPath('00-warmup-rc-circuit');
+            tc.addModellingPath('01-motor-control');
+            for name = {'R', 'C'}
+                tc.shadowInBase(name{1});
+            end
+
+            build_motor_speed(tc.emptyModelDir());
+            close_system('motor_speed', 0);
+            build_rc_plant(tc.emptyModelDir());
+            close_system('rc_plant', 0);
+        end
     end
 
     methods
+        function shadowInBase(tc, name)
+            if evalin('base', ['exist(''' name ''', ''var'')'])
+                tc.addTeardown(@assignin, 'base', name, evalin('base', name));
+            else
+                tc.addTeardown(@evalin, 'base', ['clear ' name]);
+            end
+            assignin('base', name, "not a number");
+        end
+
         function folder = emptyModelDir(tc)
             fixture = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture);
             folder = fixture.Folder;
