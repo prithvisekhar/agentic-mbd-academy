@@ -24,10 +24,23 @@ classdef StarterTest < matlab.unittest.TestCase
             tc.applyFixture(matlab.unittest.fixtures.PathFixture(tc.folder(starter)));
             out = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture);
             feval(['build_' starter.model], out.Folder);
-            tc.addTeardown(@close_system, starter.model, 0);
 
-            tc.verifyTrue(isfile(fullfile(out.Folder, [starter.model '.slx'])));
+            tc.verifyFalse(bdIsLoaded(starter.model), 'The script must close its model.');
+            load_system(fullfile(out.Folder, [starter.model '.slx']));
+            tc.addTeardown(@close_system, starter.model, 0);
             tc.verifyInterface(starter);
+        end
+
+        function failedScriptLeavesNothingOpen(tc, starter)
+            out = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture);
+            script = ['build_' starter.model '.m'];
+            code = fileread(fullfile(tc.folder(starter), script));
+            writelines(replace(code, '% TODO 1', 'error(''todo:typo'', ''typo''); %'), ...
+                fullfile(out.Folder, script));
+            tc.applyFixture(matlab.unittest.fixtures.PathFixture(out.Folder));
+
+            tc.verifyError(@() feval(['build_' starter.model], out.Folder), 'todo:typo');
+            tc.verifyFalse(bdIsLoaded(starter.model));
         end
 
         function scriptKeepsUnsavedWork(tc, starter)
