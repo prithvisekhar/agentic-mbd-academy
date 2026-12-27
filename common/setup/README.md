@@ -6,6 +6,20 @@
 - Simulink Support Package for Arduino Hardware (for HIL)
 - Run `check_toolboxes.m` in MATLAB to verify your local environment
 
+## No licence? MATLAB Online (basic)
+The free tier runs the MIL tests for examples 00 and 01 (checked `2026-12-27` on `R2026b`):
+
+```matlab
+gitclone("https://github.com/prithvisekhar/agentic-mbd-academy");  % or your fork
+cd agentic-mbd-academy
+buildtool test
+```
+
+- It has no Stateflow or Simulink Test, so `check_toolboxes.m` reports them as `MISSING`. The current tests do not use them.
+- [Limits](https://www.mathworks.com/products/matlab-online/matlab-online-versions.html): 20 hours a month, and a 15-minute idle timeout.
+- **Agentic track: plan on a local MATLAB.** MCP did not work in our MATLAB Online test: `shareMATLABSession` was not available, and the Linux MCP server was killed when it started serving. We found no official documentation of MCP support there.
+- Not for hardware (HIL) steps.
+
 ## Agentic track
 - An MCP-compatible coding agent: **Claude Code / Desktop**, **GitHub Copilot (VS Code / CLI)**, **Cursor**, **Gemini CLI**, or **OpenAI Codex**
 - Official MathWorks MCP & Agentic repositories (verified `2026-12-18`):
