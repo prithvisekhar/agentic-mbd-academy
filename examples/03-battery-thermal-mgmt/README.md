@@ -7,10 +7,10 @@
 | Item | Detail |
 |---|---|
 | Tier 0 Onramp | Stateflow Onramp, Simscape Onramp, Simscape Battery Onramp (optional) |
-| Tier 1 | CTMS Lightbulb temperature control (optional, supervised) + TCLab (default hardware) |
+| Tier 1 | TCLab hardware |
 | Tier 2 | MathWorks Coolant Control example; EV Battery Thermal Management example |
 | Tier 3 | Agentic walkthrough (this folder) |
-| HIL | TCLab (DC, default) or Lightbulb rig (AC, supervised only) |
+| HIL | TCLab (low-voltage DC) |
 | Toolboxes | Core; Simscape and Simscape Battery optional |
 | Time estimate | TODO(verify) after pilot |
 

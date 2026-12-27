@@ -4,7 +4,7 @@ Learn Model-Based Design with MATLAB/Simulink across **MIL, SIL and HIL**, and c
 **traditional workflow** with an **agentic workflow using MCP** in every phase.
 
 !!! note "Status"
-    V1 skeleton. Content is being built in versions. See the plan in the repository.
+    V1 skeleton. Available today: examples 00 and 01, phases 01-04 (requirements to MIL). Everything else is planned.
 
 ## Choose your path
 - [Fresher or new to MBD](paths/fresher.md)

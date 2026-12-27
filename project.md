@@ -48,7 +48,7 @@ Phases 01-04 contain `traditional/` and `agentic/` sub-folders.
 | 00 RC warm-up | First hardware run | First-order system, digital output | CTMS RC Circuit activity | Arduino "Get Started" example |
 | 01 Motor | Plant + controller | PID tuning, MIL vs SIL equivalence | CTMS DC Motor Speed/Position + DC Motor activity | Arduino PID example |
 | 02 ACC | System-level control | Mode logic (speed vs spacing), scenario tests, traceability | CTMS Cruise Control (model only) | MPC ACC example; ACC with Sensor Fusion |
-| 03 BTMS | Hybrid Simulink + Stateflow | Modes Off/Cooling/Heating/Fault, digital I/O, hysteresis | CTMS Lightbulb (optional, supervised) + TCLab (default) | Coolant Control example; EV BTMS example |
+| 03 BTMS | Hybrid Simulink + Stateflow | Modes Off/Cooling/Heating/Fault, digital I/O, hysteresis | TCLab | Coolant Control example; EV BTMS example |
 
 ## 8. Decisions made
 | # | Decision | Reason |
@@ -59,7 +59,7 @@ Phases 01-04 contain `traditional/` and `agentic/` sub-folders.
 | D4 | MkDocs Material for the site | Content tabs show Traditional vs Agentic side by side |
 | D5 | Single source: walkthrough Markdown lives in `examples/`, synced into the site at build | No duplication |
 | D6 | Arduino-class hardware; TCLab default for BTMS | Low cost, inclusive, DC (safe) |
-| D7 | Lightbulb (AC) only as supervised option | Mains safety |
+| D7 | No mains-voltage rigs; the Lightbulb (AC) option is removed (2026-12-27) | Mains safety |
 | D8 | Use current Simulink Support Package for Arduino, not legacy ArduinoIO | CTMS hardware notes date from around 2017 |
 | D9 | Core toolboxes required; Tier 2 toolboxes optional | Keeps "anyone" realistic |
 | D10 | Pin tool versions and record "last verified release" | Agentic toolkits update frequently |

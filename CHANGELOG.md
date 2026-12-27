@@ -1,3 +1,7 @@
 # Changelog
 ## V1 - 2026-11-30
 - Initial repository skeleton, docs site, CI workflows, templates and project files.
+## V1 - 2026-12-27
+- Removed the mains lightbulb option; marked unbuilt rigs "do not build".
+- Corrected the motor sign-error pitfall; stated what is available today.
+- Pinned the MIL runner to ubuntu-24.04.
