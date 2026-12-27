@@ -6,3 +6,4 @@
 - Corrected the motor sign-error pitfall; stated what is available today.
 - Pinned the MIL runner to ubuntu-24.04.
 - MIL tests can check a learner model through `MODEL_DIR`.
+- Motor controller limited to 12 V with anti-windup (REQ-005).

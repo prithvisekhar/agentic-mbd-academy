@@ -9,20 +9,21 @@ Define testable closed-loop speed-control requirements for a first-principles DC
 | REQ-002 | Closed-loop overshoot for a $1.0\,\text{rad/s}$ step input shall be less than $5\%$. | Avoid mechanical/current stress | Test (MIL) | `motor_speed/PID Controller` | `MotorControlMilTest/testOvershoot` |
 | REQ-003 | Steady-state speed error at $t = 3.0\,\text{s}$ shall be less than $1\%$ of $\omega_{\text{ref}}$. | Integral action check | Test (MIL) | `motor_speed/PID Controller` | `MotorControlMilTest/testSteadyStateError` |
 | REQ-004 | With $\omega_{\text{ref}} = 0\,\text{rad/s}$ and zero initial states, $\omega(t)$ shall remain $0 \pm 10^{-6}\,\text{rad/s}$. | Zero-input equilibrium check | Test (MIL) | `motor_speed/DC Motor Plant` | `MotorControlMilTest/testZeroInput` |
+| REQ-005 | The voltage command shall satisfy $\lvert V_{\text{cmd}} \rvert \le 12\,\text{V}$ at all times. | Actuator limit (assumed 12 V supply until the motor is chosen) | Test (MIL) | `motor_speed/PID Controller` | `MotorControlMilTest/testActuatorLimit` |
 
 === "Traditional"
     1. Copy `common/templates/requirement-template.md` into `traditional/requirements.md`.
-    2. Write `REQ-001` through `REQ-004` with explicit units (`rad/s`, `s`, `%`) and verification methods.
+    2. Write `REQ-001` through `REQ-005` with explicit units (`rad/s`, `s`, `%`) and verification methods.
     3. Map each requirement to the planned controller/plant subsystem and test case.
 
 === "Agentic (MCP)"
     1. Copy `common/templates/requirement-template.md` into `agentic/requirements.md`.
     2. Prompt your agent:
-       > "Draft 4 testable speed-control requirements for a DC motor (J=0.01, b=0.1, K=0.01, R=1, L=0.5) tracking a 1 rad/s step. Include settling time, overshoot, steady-state error, and zero-input checks. Wait for approval."
+       > "Draft 5 testable speed-control requirements for a DC motor (J=0.01, b=0.1, K=0.01, R=1, L=0.5) tracking a 1 rad/s step. Include settling time, overshoot, steady-state error, zero-input checks, and a 12 V limit on the voltage command. Wait for approval."
     3. **Check for common agent pitfalls:** mixing RPM and rad/s without unit conversion, omitting initial conditions, or setting contradictory targets (e.g., 10 ms settling time with $L = 0.5\,\text{H}$ and no voltage limit).
 
 ## Human gate
-Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Confirm units (`rad/s`) and numeric tolerances are consistent across all 4 requirements.
+Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Confirm units (`rad/s`) and numeric tolerances are consistent across all 5 requirements.
 
 ## Validation evidence
 Requirements table + trace matrix in `traditional/` or `agentic/`.

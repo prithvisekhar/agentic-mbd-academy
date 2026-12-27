@@ -1,9 +1,10 @@
 classdef MotorControlMilTest < matlab.unittest.TestCase
-    %MIL tests for Example 01: DC motor speed control (REQ-001 to REQ-004).
+    %MIL tests for Example 01: DC motor speed control (REQ-001 to REQ-005).
 
     properties
         ModelName = 'motor_speed'
         OmegaRef = 1.0
+        VoltageLimit = 12
     end
 
     methods (TestClassSetup)
@@ -65,6 +66,15 @@ classdef MotorControlMilTest < matlab.unittest.TestCase
             err = abs(out.yout(end, 1) - tc.OmegaRef);
             tc.verifyLessThan(err, 0.01 * tc.OmegaRef, ...
                 'REQ-003 failed: steady-state error exceeded 1%.');
+        end
+
+        function testActuatorLimit(tc)
+            % REQ-005: |V_cmd| <= 12 V. V_cmd is the second root Outport.
+            out = tc.simulate('3');
+            tc.assertEqual(size(out.yout, 2), 2, ...
+                'REQ-005: the model needs V_cmd as its second root Outport.');
+            tc.verifyLessThanOrEqual(max(abs(out.yout(:, 2))), tc.VoltageLimit + 1e-9, ...
+                'REQ-005 failed: controller commanded more than 12 V.');
         end
 
         function testZeroInput(tc)
