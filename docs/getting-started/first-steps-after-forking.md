@@ -1,5 +1,7 @@
 # First steps after forking
 
+**When you fork, untick "Copy the `main` branch only"** so you also get the `solution` branch. Work on `main`; open `solution` only after your own attempt.
+
 1. **Enable Actions** in your fork (Actions tab -> enable workflows). Forks disable them by default.
 2. **Enable Pages**: Settings -> Pages -> Source: GitHub Actions.
 3. **Set `site_url`** in `mkdocs.yml` to `https://<your-user>.github.io/<repo>/`.

@@ -10,15 +10,19 @@ Define testable, unambiguous requirements for a first-order RC circuit plant mod
 | REQ-003 | With $V_{\text{in}} = 0\,\text{V}$ and $V_c(0) = 0\,\text{V}$, $V_c(t)$ shall remain $0\,\text{V} \pm 1\,\text{mV}$ for all $t \ge 0$. | Zero-input / initial-condition check | Test (MIL) | `rc_plant/Integrator` | `RcCircuitMilTest/testZeroInput` |
 
 === "Traditional"
-    1. Copy `common/templates/requirement-template.md` into `traditional/requirements.md`.
+    1. Open the blank template `traditional/requirements.md`.
     2. Write `REQ-001` through `REQ-003` with explicit parameters ($R$, $C$, $V_{\text{in}}$), tolerances, and verification methods.
     3. Map each requirement to its planned Simulink block and test ID.
 
 === "Agentic (MCP)"
-    1. Copy `common/templates/requirement-template.md` into `agentic/requirements.md`.
+    1. Open the blank template `agentic/requirements.md`.
     2. Prompt your agent:
        > "Draft 3 testable requirements for a 10 kOhm, 100 uF RC circuit with a 5 V step input. Include tolerances and verification methods. Wait for my approval before writing."
     3. **Check for common agent pitfalls:** vague tolerances ("about 63%"), missing initial condition $V_c(0) = 0\,\text{V}$, or inventing Simulink block names before modelling.
+
+## Files
+- **Starter:** [`traditional/requirements.md`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/main/examples/00-warmup-rc-circuit/01-requirements/traditional/requirements.md) or [`agentic/requirements.md`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/main/examples/00-warmup-rc-circuit/01-requirements/agentic/requirements.md)
+- **Solution** (open after your own attempt): [`requirements.md`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/solution/examples/00-warmup-rc-circuit/01-requirements/traditional/requirements.md)
 
 ## Human gate
 Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Confirm every requirement has a numeric tolerance and a verification method.
