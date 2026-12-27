@@ -9,6 +9,9 @@ end
 
 modelName = 'rc_plant';
 if bdIsLoaded(modelName)
+    if strcmp(get_param(modelName, 'Dirty'), 'on')
+        error('starter:unsavedModel', 'Save or close %s first: it has unsaved changes.', modelName);
+    end
     close_system(modelName, 0);
 end
 new_system(modelName);
