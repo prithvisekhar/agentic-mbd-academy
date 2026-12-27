@@ -14,6 +14,17 @@ classdef LearnerModelTest < matlab.unittest.TestCase
             tc.verifyFalse(tc.failed(results, 'testZeroInput'));
         end
 
+        function unlimitedMotorModelIsRejected(tc)
+            modelDir = tc.emptyModelDir();
+            tc.addModellingPath('01-motor-control');
+            build_motor_speed(modelDir, struct('Vmax', 2000));
+            close_system('motor_speed', 0);
+
+            results = tc.runSuite('MotorControlMilTest.m', modelDir);
+
+            tc.verifyTrue(tc.failed(results, 'testActuatorLimit'));
+        end
+
         function goodRcModelPassesWithoutDataLoggingSettings(tc)
             modelDir = tc.emptyModelDir();
             tc.addModellingPath('00-warmup-rc-circuit');
