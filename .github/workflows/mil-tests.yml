@@ -6,7 +6,7 @@ name: MIL tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, solution]
   pull_request:
   workflow_dispatch:
 
@@ -25,14 +25,6 @@ jobs:
         with:
           release: R2026b
           products: Simulink Simulink_Test Stateflow Control_System_Toolbox
-      - name: TEMP generate solution models
-        uses: matlab-actions/run-command@v2
-        with:
-          command: addpath('examples/00-warmup-rc-circuit/03-modelling/solution','examples/01-motor-control/03-modelling/solution'); build_rc_plant('examples/00-warmup-rc-circuit/03-modelling/solution'); close_system('rc_plant',0); build_motor_speed('examples/01-motor-control/03-modelling/solution'); close_system('motor_speed',0);
-      - uses: actions/upload-artifact@v4
-        with:
-          name: models
-          path: examples/*/03-modelling/solution/*.slx
       - name: Run MIL test task
         uses: matlab-actions/run-build@v2
         with:
