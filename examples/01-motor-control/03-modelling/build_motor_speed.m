@@ -102,10 +102,14 @@ add_line(plantPath, 'BackEMF/1', 'SumElec/3', 'autorouting', 'on');
 add_block('simulink/Sinks/Out1', [modelName '/omega'], ...
     'Position', [530, 108, 560, 122]);
 
+add_block('simulink/Sinks/Out1', [modelName '/V_cmd'], ...
+    'Position', [340, 188, 370, 202]);
+
 add_line(modelName, 'Step/1', 'Error/1');
 add_line(modelName, 'Error/1', 'PID Controller/1');
 add_line(modelName, 'PID Controller/1', 'DC Motor Plant/1');
 add_line(modelName, 'DC Motor Plant/1', 'omega/1');
+add_line(modelName, 'PID Controller/1', 'V_cmd/1', 'autorouting', 'on');
 add_line(modelName, 'DC Motor Plant/1', 'Error/2', 'autorouting', 'on');
 
 set_param(modelName, ...
