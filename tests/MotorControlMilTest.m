@@ -2,7 +2,6 @@ classdef MotorControlMilTest < matlab.unittest.TestCase
     %MIL tests for Example 01: DC motor speed control (REQ-001 to REQ-004).
 
     properties
-        TempDir
         ModelName = 'motor_speed'
         OmegaRef = 1.0
     end
@@ -20,9 +19,8 @@ classdef MotorControlMilTest < matlab.unittest.TestCase
             % MODEL_DIR set: judge the learner's model there. Unset: build the reference.
             modelDir = getenv('MODEL_DIR');
             if isempty(modelDir)
-                tc.TempDir = tempname;
-                mkdir(tc.TempDir);
-                build_motor_speed(tc.TempDir);
+                folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture);
+                build_motor_speed(folder.Folder);
             else
                 file = fullfile(modelDir, [tc.ModelName '.slx']);
                 tc.assertTrue(isfile(file), ['MODEL_DIR has no model: ' file]);
@@ -32,14 +30,6 @@ classdef MotorControlMilTest < matlab.unittest.TestCase
             end
             % Registered only after loading, so a model you had open is never closed.
             tc.addTeardown(@close_system, tc.ModelName, 0);
-        end
-    end
-
-    methods (TestMethodTeardown)
-        function removeTempDir(tc)
-            if isfolder(tc.TempDir)
-                rmdir(tc.TempDir, 's');
-            end
         end
     end
 

@@ -2,7 +2,6 @@ classdef RcCircuitMilTest < matlab.unittest.TestCase
     %MIL tests for Example 00: first-order RC circuit (REQ-001 to REQ-003).
 
     properties
-        TempDir
         ModelName = 'rc_plant'
         R = 10e3
         C = 100e-6
@@ -22,9 +21,8 @@ classdef RcCircuitMilTest < matlab.unittest.TestCase
             % MODEL_DIR set: judge the learner's model there. Unset: build the reference.
             modelDir = getenv('MODEL_DIR');
             if isempty(modelDir)
-                tc.TempDir = tempname;
-                mkdir(tc.TempDir);
-                build_rc_plant(tc.TempDir, tc.R, tc.C, tc.V_in);
+                folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture);
+                build_rc_plant(folder.Folder, tc.R, tc.C, tc.V_in);
             else
                 file = fullfile(modelDir, [tc.ModelName '.slx']);
                 tc.assertTrue(isfile(file), ['MODEL_DIR has no model: ' file]);
@@ -34,14 +32,6 @@ classdef RcCircuitMilTest < matlab.unittest.TestCase
             end
             % Registered only after loading, so a model you had open is never closed.
             tc.addTeardown(@close_system, tc.ModelName, 0);
-        end
-    end
-
-    methods (TestMethodTeardown)
-        function removeTempDir(tc)
-            if isfolder(tc.TempDir)
-                rmdir(tc.TempDir, 's');
-            end
         end
     end
 
