@@ -16,18 +16,27 @@ classdef MotorControlMilTest < matlab.unittest.TestCase
     end
 
     methods (TestMethodSetup)
-        function buildModel(tc)
-            tc.TempDir = tempname;
-            mkdir(tc.TempDir);
-            build_motor_speed(tc.TempDir);
+        function loadModel(tc)
+            % MODEL_DIR set: judge the learner's model there. Unset: build the reference.
+            modelDir = getenv('MODEL_DIR');
+            if isempty(modelDir)
+                tc.TempDir = tempname;
+                mkdir(tc.TempDir);
+                build_motor_speed(tc.TempDir);
+            else
+                file = fullfile(modelDir, [tc.ModelName '.slx']);
+                tc.assertTrue(isfile(file), ['MODEL_DIR has no model: ' file]);
+                tc.assertFalse(bdIsLoaded(tc.ModelName), ...
+                    ['Close ' tc.ModelName ' first so unsaved work is not lost.']);
+                load_system(file);
+            end
+            % Registered only after loading, so a model you had open is never closed.
+            tc.addTeardown(@close_system, tc.ModelName, 0);
         end
     end
 
     methods (TestMethodTeardown)
-        function cleanupModel(tc)
-            if bdIsLoaded(tc.ModelName)
-                close_system(tc.ModelName, 0);
-            end
+        function removeTempDir(tc)
             if isfolder(tc.TempDir)
                 rmdir(tc.TempDir, 's');
             end
@@ -62,6 +71,8 @@ classdef MotorControlMilTest < matlab.unittest.TestCase
         function testZeroInput(tc)
             % REQ-004: Zero reference produces zero speed
             mdlWks = get_param(tc.ModelName, 'ModelWorkspace');
+            tc.assertTrue(mdlWks.hasVariable('omega_ref'), ...
+                'The model workspace must define omega_ref.');
             mdlWks.assignin('omega_ref', 0);
             out = sim(tc.ModelName, 'StopTime', '3');
             tc.verifyLessThanOrEqual(max(abs(out.yout(:, 1))), 1e-6, ...

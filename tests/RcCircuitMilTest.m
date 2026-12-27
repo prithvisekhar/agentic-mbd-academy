@@ -18,18 +18,27 @@ classdef RcCircuitMilTest < matlab.unittest.TestCase
     end
 
     methods (TestMethodSetup)
-        function buildModel(tc)
-            tc.TempDir = tempname;
-            mkdir(tc.TempDir);
-            build_rc_plant(tc.TempDir, tc.R, tc.C, tc.V_in);
+        function loadModel(tc)
+            % MODEL_DIR set: judge the learner's model there. Unset: build the reference.
+            modelDir = getenv('MODEL_DIR');
+            if isempty(modelDir)
+                tc.TempDir = tempname;
+                mkdir(tc.TempDir);
+                build_rc_plant(tc.TempDir, tc.R, tc.C, tc.V_in);
+            else
+                file = fullfile(modelDir, [tc.ModelName '.slx']);
+                tc.assertTrue(isfile(file), ['MODEL_DIR has no model: ' file]);
+                tc.assertFalse(bdIsLoaded(tc.ModelName), ...
+                    ['Close ' tc.ModelName ' first so unsaved work is not lost.']);
+                load_system(file);
+            end
+            % Registered only after loading, so a model you had open is never closed.
+            tc.addTeardown(@close_system, tc.ModelName, 0);
         end
     end
 
     methods (TestMethodTeardown)
-        function cleanupModel(tc)
-            if bdIsLoaded(tc.ModelName)
-                close_system(tc.ModelName, 0);
-            end
+        function removeTempDir(tc)
             if isfolder(tc.TempDir)
                 rmdir(tc.TempDir, 's');
             end
@@ -59,6 +68,8 @@ classdef RcCircuitMilTest < matlab.unittest.TestCase
         function testZeroInput(tc)
             % REQ-003: With V_in = 0 V and V_c(0) = 0 V, V_c stays 0 V +/- 1 mV
             mdlWks = get_param(tc.ModelName, 'ModelWorkspace');
+            tc.assertTrue(mdlWks.hasVariable('V_in'), ...
+                'The model workspace must define V_in.');
             mdlWks.assignin('V_in', 0);
             out = sim(tc.ModelName, 'StopTime', '5');
             tc.verifyLessThanOrEqual(max(abs(out.yout(:, 1))), 1e-3, ...
