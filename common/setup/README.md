@@ -7,11 +7,19 @@
 - Run `check_toolboxes.m` in MATLAB to verify your local environment
 
 ## No licence? MATLAB Online (basic)
-The free tier runs the MIL tests for examples 00 and 01 (checked `2026-12-27` on `R2026b`):
+The free tier runs the MIL tests for examples 00 and 01 (checked `2026-12-27` on `R2026b`). Clone `main` to do the exercises:
 
 ```matlab
 gitclone("https://github.com/prithvisekhar/agentic-mbd-academy");  % or your fork
 cd agentic-mbd-academy
+buildtool test   % MIL tests show as skipped until you set MODEL_DIR
+```
+
+To run the finished solutions, clone the other branch (`Branch` needs R2026a or later):
+
+```matlab
+gitclone("https://github.com/prithvisekhar/agentic-mbd-academy", "mbd-solution", Branch="solution");
+cd mbd-solution
 buildtool test
 ```
 

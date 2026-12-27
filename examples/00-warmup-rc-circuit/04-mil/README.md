@@ -8,7 +8,7 @@ Verify `rc_plant` against `REQ-001`, `REQ-002`, and `REQ-003` using automated Mo
        - `testTimeConstant`: $V_c(\tau) \approx 5(1 - e^{-1}) \pm 0.1\,\text{V}$
        - `testSteadyState`: $V_c(5\tau) = V_{\text{in}} \pm 2\%$ (4.90 to 5.10 V)
        - `testZeroInput`: $V_c(t) = 0 \pm 10^{-3}\,\text{V}$ when $V_{\text{in}} = 0$
-    2. Run `buildtool test` in MATLAB and save the test report.
+    2. Run your tests and save the report.
 
 === "Agentic (MCP)"
     1. Prompt your agent:
@@ -17,7 +17,7 @@ Verify `rc_plant` against `REQ-001`, `REQ-002`, and `REQ-003` using automated Mo
     3. Compare with the repo's CI test in `tests/RcCircuitMilTest.m`.
 
 ## Test your own model
-The repo's CI builds the reference model, so a green badge says nothing about your work. To test yours:
+On `main` the MIL tests are skipped until you point `MODEL_DIR` at your model, and a green badge says nothing about your work. To test yours:
 
 1. Save it as `rc_plant.slx` in your `03-modelling/traditional/` or `03-modelling/agentic/` folder.
 2. Make the capacitor voltage its first root Outport, and define `V_in` in the model workspace.
@@ -28,6 +28,9 @@ setenv('MODEL_DIR', fullfile(pwd, 'examples', '00-warmup-rc-circuit', '03-modell
 runtests('tests/RcCircuitMilTest.m')
 setenv('MODEL_DIR', '')
 ```
+
+## Solution
+The same tests run against the solution models on the [`solution` branch](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution/examples/00-warmup-rc-circuit/03-modelling/solution).
 
 ## Human gate
 Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Confirm every requirement from Phase 01 has a passing, non-trivial test.

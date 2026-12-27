@@ -21,6 +21,14 @@ A forkable, self-paced learning project for engineers building capability in **a
 
 ---
 
+## Branches
+| Branch | What it holds |
+|---|---|
+| `main` | Exercises: starter models, script skeletons and blank templates. The site is built from it |
+| [`solution`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution) | The same repository with the answers for examples 00 and 01, phases 01-04 |
+
+---
+
 ## Start here
 - [First steps after forking](docs/getting-started/first-steps-after-forking.md)
 - [Environment & MCP setup](common/setup/README.md) ([pinned versions](common/setup/versions.md))
@@ -40,7 +48,7 @@ Every example follows the same 10-folder structure (`00-overview` through `09-ev
 | 02 | [Adaptive Cruise Control](examples/02-adaptive-cruise-control/README.md) | System-level mode logic, scenarios | PIL / two-board or CAN | Skeleton (V3) |
 | 03 | [Battery Thermal Management](examples/03-battery-thermal-mgmt/README.md) | Hybrid Simulink + Stateflow, digital I/O | TCLab | Skeleton (V4) |
 
-Run all MATLAB/Simulink MIL tests locally with:
+Run the tests locally (on `main`, MIL tests are skipped until you set `MODEL_DIR`):
 ```matlab
 buildtool test
 ```

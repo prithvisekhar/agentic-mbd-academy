@@ -10,9 +10,36 @@ Build the first-principles DC motor plant and PID speed controller in Simulink (
     4. Simulate for `StopTime = 3` s and verify settling time, overshoot, and steady-state error.
 
 === "Agentic (MCP)"
-    1. You can use the reference builder script [`build_motor_speed.m`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/main/examples/01-motor-control/03-modelling/build_motor_speed.m) or prompt your agent via MCP:
+    1. Prompt your agent:
        > "Build `motor_speed.slx` in `agentic/` with a `DC Motor Plant` subsystem (J=0.01, b=0.1, K=0.01, R=1, L=0.5) and a parallel PID controller (Kp=100, Ki=200, Kd=10, N=100), output limited to +/-12 V with clamping anti-windup, and V_cmd logged as the second Outport. Run a 3 s step simulation and plot `omega`."
     2. **Check for common agent pitfalls:** incorrect sign on viscous damping feedback (the plant alone becomes unstable, but the PID loop can hide it) or on back-EMF (small effect with these parameters and not caught by the current tests, so check the sign by inspection), or leaving `V_cmd` unlimited (these gains ask for about 1100 V on a unit step) or limiting it without anti-windup.
+
+## Files: pick the Simulink or the MATLAB option
+Run these from the repository root. Use `agentic` in place of `traditional` for the agentic track.
+
+**Simulink option** - draw the model. The starter has the ports and parameters only.
+
+```matlab
+copyfile('examples/01-motor-control/03-modelling/starter/motor_speed.slx', 'examples/01-motor-control/03-modelling/traditional/')
+open_system('examples/01-motor-control/03-modelling/traditional/motor_speed.slx')
+```
+
+**MATLAB option** - write the builder script. Complete the `TODO` steps, then run it.
+
+```matlab
+copyfile('examples/01-motor-control/03-modelling/starter/build_motor_speed.m', 'examples/01-motor-control/03-modelling/traditional/')
+cd examples/01-motor-control/03-modelling/traditional
+edit build_motor_speed
+build_motor_speed
+cd ../../../..
+```
+
+!!! warning
+    The script rewrites `motor_speed.slx` in its folder. Use one option per folder, or you will overwrite a model you drew.
+
+- **Starter:** [`starter/`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/main/examples/01-motor-control/03-modelling/starter)
+- **Check your work:** see [MIL testing](../04-mil/README.md).
+- **Solution** (open after your own attempt): [`motor_speed.slx` and `build_motor_speed.m`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution/examples/01-motor-control/03-modelling/solution)
 
 ## Human gate
 Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Inspect the `DC Motor Plant` subsystem wiring and closed-loop step response plot.

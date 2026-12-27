@@ -18,6 +18,10 @@ Define the signal boundary, parameters, and solver assumptions for `rc_plant` be
        > "Propose a Simulink architecture for `rc_plant` implementing V_c' = (V_in - V_c)/(R*C). List blocks, signal names, units, and solver settings. Do not create the model yet."
     2. **Check for common agent pitfalls:** sign inversion on the `Subtract` block (`V_c - V_in` instead of `V_in - V_c`), missing feedback loop, or omitting `MaxStep` on a variable-step solver.
 
+## Files
+- **Starter:** [`traditional/architecture.md`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/main/examples/00-warmup-rc-circuit/02-architecture/traditional/architecture.md) or [`agentic/architecture.md`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/main/examples/00-warmup-rc-circuit/02-architecture/agentic/architecture.md)
+- **Solution** (open after your own attempt): [`architecture.md`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/solution/examples/00-warmup-rc-circuit/02-architecture/traditional/architecture.md)
+
 ## Human gate
 Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Approve the signal interface and block topology before modelling.
 
