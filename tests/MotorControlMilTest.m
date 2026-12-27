@@ -33,10 +33,19 @@ classdef MotorControlMilTest < matlab.unittest.TestCase
         end
     end
 
+    methods
+        function out = simulate(tc, stopTime)
+            % Set logging here so a learner's model needs no data-export settings.
+            out = sim(tc.ModelName, 'StopTime', stopTime, 'ReturnWorkspaceOutputs', 'on', ...
+                'SaveTime', 'on', 'TimeSaveName', 'tout', ...
+                'SaveOutput', 'on', 'OutputSaveName', 'yout', 'SaveFormat', 'Array');
+        end
+    end
+
     methods (Test)
         function testSettlingTime(tc)
             % REQ-001: 2% settling time < 2.0 s for 1.0 rad/s step
-            out = sim(tc.ModelName, 'StopTime', '3');
+            out = tc.simulate('3');
             info = stepinfo(out.yout(:, 1), out.tout, tc.OmegaRef);
             tc.verifyLessThan(info.SettlingTime, 2.0, ...
                 'REQ-001 failed: settling time exceeded 2.0 s.');
@@ -44,7 +53,7 @@ classdef MotorControlMilTest < matlab.unittest.TestCase
 
         function testOvershoot(tc)
             % REQ-002: Overshoot < 5%
-            out = sim(tc.ModelName, 'StopTime', '3');
+            out = tc.simulate('3');
             info = stepinfo(out.yout(:, 1), out.tout, tc.OmegaRef);
             tc.verifyLessThan(info.Overshoot, 5.0, ...
                 'REQ-002 failed: overshoot exceeded 5%.');
@@ -52,7 +61,7 @@ classdef MotorControlMilTest < matlab.unittest.TestCase
 
         function testSteadyStateError(tc)
             % REQ-003: Steady-state error < 1% at t = 3.0 s
-            out = sim(tc.ModelName, 'StopTime', '3');
+            out = tc.simulate('3');
             err = abs(out.yout(end, 1) - tc.OmegaRef);
             tc.verifyLessThan(err, 0.01 * tc.OmegaRef, ...
                 'REQ-003 failed: steady-state error exceeded 1%.');
@@ -64,7 +73,7 @@ classdef MotorControlMilTest < matlab.unittest.TestCase
             tc.assertTrue(mdlWks.hasVariable('omega_ref'), ...
                 'The model workspace must define omega_ref.');
             mdlWks.assignin('omega_ref', 0);
-            out = sim(tc.ModelName, 'StopTime', '3');
+            out = tc.simulate('3');
             tc.verifyLessThanOrEqual(max(abs(out.yout(:, 1))), 1e-6, ...
                 'REQ-004 failed: motor speed drifted under zero reference.');
         end

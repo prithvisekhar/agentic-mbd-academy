@@ -5,3 +5,4 @@
 - Removed the mains lightbulb option; marked unbuilt rigs "do not build".
 - Corrected the motor sign-error pitfall; stated what is available today.
 - Pinned the MIL runner to ubuntu-24.04.
+- MIL tests can check a learner model through `MODEL_DIR`.

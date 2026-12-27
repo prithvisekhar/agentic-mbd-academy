@@ -13,11 +13,24 @@ Verify `motor_speed` against `REQ-001` (settling time < 2.0 s), `REQ-002` (overs
     2. **Check for common agent pitfalls:** agent testing only final value without checking overshoot/settling time, or relaxing tolerance instead of fixing controller gains.
     3. Compare with the repo's CI test in `tests/MotorControlMilTest.m`.
 
+## Test your own model
+The repo's CI builds the reference model, so a green badge says nothing about your work. To test yours:
+
+1. Save it as `motor_speed.slx` in your `03-modelling/traditional/` or `03-modelling/agentic/` folder.
+2. Make the motor speed its first root Outport, and define `omega_ref` in the model workspace.
+3. Close the model, then run from the repository root (use `agentic` for that track):
+
+```matlab
+setenv('MODEL_DIR', fullfile(pwd, 'examples', '01-motor-control', '03-modelling', 'traditional'))
+runtests('tests/MotorControlMilTest.m')
+setenv('MODEL_DIR', '')
+```
+
 ## Human gate
 Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Confirm all 4 requirements are verified without relaxed tolerances.
 
 ## Validation evidence
-Passing `buildtool test` output / CI green badge for `MotorControlMilTest`.
+Passing `MotorControlMilTest` output with `MODEL_DIR` set to your model folder.
 
 ## Key learning
 Proving a test fails when integral action is disabled (`Ki = 0`) confirms the test actually guards `REQ-003`.

@@ -35,11 +35,20 @@ classdef RcCircuitMilTest < matlab.unittest.TestCase
         end
     end
 
+    methods
+        function out = simulate(tc, stopTime)
+            % Set logging here so a learner's model needs no data-export settings.
+            out = sim(tc.ModelName, 'StopTime', stopTime, 'ReturnWorkspaceOutputs', 'on', ...
+                'SaveTime', 'on', 'TimeSaveName', 'tout', ...
+                'SaveOutput', 'on', 'OutputSaveName', 'yout', 'SaveFormat', 'Array');
+        end
+    end
+
     methods (Test)
         function testTimeConstant(tc)
             % REQ-001: V_c(tau) = V_in * (1 - exp(-1)) within +/- 2% of V_in
             tau = tc.R * tc.C;
-            out = sim(tc.ModelName, 'StopTime', num2str(5 * tau));
+            out = tc.simulate(num2str(5 * tau));
             vcAtTau = interp1(out.tout, out.yout(:, 1), tau);
             expected = tc.V_in * (1 - exp(-1));
             tc.verifyEqual(vcAtTau, expected, 'AbsTol', 0.02 * tc.V_in, ...
@@ -49,7 +58,7 @@ classdef RcCircuitMilTest < matlab.unittest.TestCase
         function testSteadyState(tc)
             % REQ-002: V_c(5*tau) within +/- 2% of V_in
             tau = tc.R * tc.C;
-            out = sim(tc.ModelName, 'StopTime', num2str(5 * tau));
+            out = tc.simulate(num2str(5 * tau));
             vcEnd = out.yout(end, 1);
             tc.verifyEqual(vcEnd, tc.V_in, 'AbsTol', 0.02 * tc.V_in, ...
                 'REQ-002 failed: V_c(5*tau) did not settle within tolerance.');
@@ -61,7 +70,7 @@ classdef RcCircuitMilTest < matlab.unittest.TestCase
             tc.assertTrue(mdlWks.hasVariable('V_in'), ...
                 'The model workspace must define V_in.');
             mdlWks.assignin('V_in', 0);
-            out = sim(tc.ModelName, 'StopTime', '5');
+            out = tc.simulate('5');
             tc.verifyLessThanOrEqual(max(abs(out.yout(:, 1))), 1e-3, ...
                 'REQ-003 failed: V_c drifted under zero input.');
         end

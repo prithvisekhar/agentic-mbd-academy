@@ -16,11 +16,24 @@ Verify `rc_plant` against `REQ-001`, `REQ-002`, and `REQ-003` using automated Mo
     2. **Check for common agent pitfalls:** agent loosening tolerances so a broken model passes, or testing only steady-state without checking $t = \tau$ (which misses a wrong `R*C` gain!).
     3. Compare with the repo's CI test in `tests/RcCircuitMilTest.m`.
 
+## Test your own model
+The repo's CI builds the reference model, so a green badge says nothing about your work. To test yours:
+
+1. Save it as `rc_plant.slx` in your `03-modelling/traditional/` or `03-modelling/agentic/` folder.
+2. Make the capacitor voltage its first root Outport, and define `V_in` in the model workspace.
+3. Close the model, then run from the repository root (use `agentic` for that track):
+
+```matlab
+setenv('MODEL_DIR', fullfile(pwd, 'examples', '00-warmup-rc-circuit', '03-modelling', 'traditional'))
+runtests('tests/RcCircuitMilTest.m')
+setenv('MODEL_DIR', '')
+```
+
 ## Human gate
 Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Confirm every requirement from Phase 01 has a passing, non-trivial test.
 
 ## Validation evidence
-Passing `buildtool test` output / CI green badge for `RcCircuitMilTest`.
+Passing `RcCircuitMilTest` output with `MODEL_DIR` set to your model folder.
 
 ## Key learning
 Testing steady-state alone (`REQ-002`) cannot catch a wrong `R*C` value—you must test the dynamic time constant (`REQ-001`) as well.
