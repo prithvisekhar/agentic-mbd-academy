@@ -25,6 +25,14 @@ jobs:
         with:
           release: R2026b
           products: Simulink Simulink_Test Stateflow Control_System_Toolbox
+      - name: TEMP generate starter models
+        uses: matlab-actions/run-command@v2
+        with:
+          command: addpath('examples/00-warmup-rc-circuit/03-modelling/starter'); build_rc_plant('examples/00-warmup-rc-circuit/03-modelling/starter'); close_system('rc_plant',0); rmpath('examples/00-warmup-rc-circuit/03-modelling/starter'); addpath('examples/01-motor-control/03-modelling/starter'); build_motor_speed('examples/01-motor-control/03-modelling/starter'); close_system('motor_speed',0); rmpath('examples/01-motor-control/03-modelling/starter'); 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: models
+          path: examples/*/03-modelling/starter/*.slx
       - name: Run MIL test task
         uses: matlab-actions/run-build@v2
         with:
