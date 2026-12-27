@@ -88,8 +88,10 @@ classdef LearnerModelTest < matlab.unittest.TestCase
         end
 
         function addModellingPath(tc, example)
-            tc.applyFixture(matlab.unittest.fixtures.PathFixture(fullfile( ...
-                fileparts(mfilename('fullpath')), '..', 'examples', example, '03-modelling')));
+            folder = fullfile(fileparts(mfilename('fullpath')), '..', 'examples', ...
+                example, '03-modelling', 'solution');
+            tc.assumeTrue(isfolder(folder), 'Needs the solution builders (solution branch).');
+            tc.applyFixture(matlab.unittest.fixtures.PathFixture(folder));
         end
 
         function results = runSuite(tc, file, modelDir)
