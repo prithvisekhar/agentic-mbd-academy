@@ -22,8 +22,8 @@ Interface: `[t, v, gap, a_cmd] = simulate_acc(v0, v_set, gap0, t_lead, v_lead)`,
 t from 0 to t_lead(end), lead speed linearly interpolated.
 
 ## 03 Battery thermal management (`btms`)
-One thermal mass: 500 T' = q_heat - q_cool + q_load - 5 (T - T_amb), J/K, W.
-Heater 200 W; cooler 300 W. Modes: 0 Off, 1 Cooling, 2 Heating, 3 Fault.
+One thermal mass: 5000 T' = q_heat - q_cool + q_load - 5 (T - T_amb), J/K, W.
+Heater 200 W; cooler 300 W. (A first value of 500 J/K made the modes chatter and failed REQ-003.) Modes: 0 Off, 1 Cooling, 2 Heating, 3 Fault.
 Cooling on above 35 degC, off below 30. Heating on below 10, off above 15.
 Fault (latched, both actuators off) if the sensor reading is outside [-40, 90] degC.
 

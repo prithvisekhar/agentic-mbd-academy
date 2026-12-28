@@ -48,9 +48,14 @@ classdef AccScriptTest < matlab.unittest.TestCase
         end
 
         function testAccelerationLimit(tc)
-            [~, ~, ~, a_cmd] = tc.simulate(30, 30, 20, [0 30], [10 10]);
+            [t, v, ~, a_cmd] = tc.simulate(30, 30, 20, [0 30], [10 10]);
             tc.verifyGreaterThanOrEqual(min(a_cmd), -3 - 1e-9, 'REQ-005 failed: braking command too large.');
             tc.verifyLessThanOrEqual(max(a_cmd), 2 + 1e-9, 'REQ-005 failed: acceleration command too large.');
+            % The vehicle must have received the reported command (0.5 s lag).
+            grid = (0:0.01:t(end)).';
+            a = lsim(ss(-2, 2, 1, 0), interp1(t, a_cmd, grid), grid);
+            tc.verifyEqual(interp1(t, v, grid), 30 + cumtrapz(grid, a), 'AbsTol', 0.2, ...
+                'REQ-005 failed: the vehicle did not receive the reported a_cmd.');
         end
     end
 end
