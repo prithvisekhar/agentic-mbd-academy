@@ -18,6 +18,16 @@ classdef SolutionTest < matlab.unittest.TestCase
             tc.verifyTrue(all([results.Passed]));
         end
 
+        function savedScriptPassesRequirements(tc, solution)
+            tests = fileparts(mfilename('fullpath'));
+            tc.applyFixture(matlab.unittest.fixtures.EnvironmentVariableFixture('MODEL_DIR', ...
+                fullfile(tests, '..', 'examples', solution{1}, '03-modelling', 'solution')));
+
+            results = runtests(fullfile(tests, strrep(solution{2}, 'MilTest', 'ScriptTest')));
+
+            tc.verifyTrue(all([results.Passed]));
+        end
+
         function builderKeepsUnsavedWork(tc, solution)
             folder = fullfile(fileparts(mfilename('fullpath')), '..', 'examples', solution{1}, '03-modelling', 'solution');
             model = solution{3};
