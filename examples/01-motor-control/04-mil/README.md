@@ -27,6 +27,15 @@ runtests('tests/MotorControlMilTest.m')
 setenv('MODEL_DIR', '')
 ```
 
+## Test your MATLAB-only simulation
+From the repository root (use `agentic` for that track):
+
+```matlab
+setenv('MODEL_DIR', fullfile(pwd, 'examples', '01-motor-control', '03-modelling', 'traditional'))
+runtests('tests/MotorControlScriptTest.m')
+setenv('MODEL_DIR', '')
+```
+
 ## Solution
 The same tests run against the solution models on the [`solution` branch](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution/examples/01-motor-control/03-modelling/solution).
 

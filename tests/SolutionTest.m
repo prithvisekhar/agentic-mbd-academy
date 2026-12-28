@@ -5,6 +5,9 @@ classdef SolutionTest < matlab.unittest.TestCase
         solution = struct( ...
             'rc', {{'00-warmup-rc-circuit', 'RcCircuitMilTest.m', 'rc_plant'}}, ...
             'motor', {{'01-motor-control', 'MotorControlMilTest.m', 'motor_speed'}});
+        agent = struct( ...
+            'rc', {{'00-warmup-rc-circuit', 'RcCircuit'}}, ...
+            'motor', {{'01-motor-control', 'MotorControl'}});
     end
 
     methods (Test)
@@ -18,6 +21,40 @@ classdef SolutionTest < matlab.unittest.TestCase
             tc.verifyTrue(all([results.Passed]));
         end
 
+        function savedScriptPassesRequirements(tc, solution)
+            tests = fileparts(mfilename('fullpath'));
+            tc.applyFixture(matlab.unittest.fixtures.EnvironmentVariableFixture('MODEL_DIR', ...
+                fullfile(tests, '..', 'examples', solution{1}, '03-modelling', 'solution')));
+
+            results = runtests(fullfile(tests, strrep(solution{2}, 'MilTest', 'ScriptTest')));
+
+            tc.verifyTrue(all([results.Passed]));
+        end
+
+        function agentAnswerPassesRequirements(tc, agent)
+            tests = fileparts(mfilename('fullpath'));
+            tc.applyFixture(matlab.unittest.fixtures.EnvironmentVariableFixture('MODEL_DIR', ...
+                fullfile(tests, '..', 'examples', agent{1}, '03-modelling', 'solution', 'agentic')));
+
+            results = runtests({fullfile(tests, [agent{2} 'MilTest.m']), ...
+                fullfile(tests, [agent{2} 'ScriptTest.m'])});
+
+            tc.verifyTrue(all([results.Passed]));
+        end
+
+        function agentBuilderKeepsUnsavedWork(tc, agent)
+            model = tc.modelOf(agent{2});
+            tc.applyFixture(matlab.unittest.fixtures.PathFixture(fullfile(fileparts(mfilename('fullpath')), ...
+                '..', 'examples', agent{1}, '03-modelling', 'solution', 'agentic')));
+            out = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture);
+            new_system(model);
+            tc.addTeardown(@close_system, model, 0);
+            add_block('simulink/Sinks/Terminator', [model '/MyWork']);
+
+            tc.verifyError(@() feval(['build_' model], out.Folder), 'solution:unsavedModel');
+            tc.verifyTrue(bdIsLoaded(model));
+        end
+
         function builderKeepsUnsavedWork(tc, solution)
             folder = fullfile(fileparts(mfilename('fullpath')), '..', 'examples', solution{1}, '03-modelling', 'solution');
             model = solution{3};
@@ -29,6 +66,15 @@ classdef SolutionTest < matlab.unittest.TestCase
 
             tc.verifyError(@() feval(['build_' model], out.Folder), 'solution:unsavedModel');
             tc.verifyTrue(bdIsLoaded(model));
+        end
+    end
+
+    methods
+        function name = modelOf(~, suite)
+            name = 'rc_plant';
+            if strcmp(suite, 'MotorControl')
+                name = 'motor_speed';
+            end
         end
     end
 end

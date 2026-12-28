@@ -62,6 +62,15 @@ classdef StarterTest < matlab.unittest.TestCase
 
             tc.verifyTrue(any([results.Failed]));
         end
+        function untouchedScriptStarterDoesNotPass(tc, starter)
+            tc.applyFixture(matlab.unittest.fixtures.EnvironmentVariableFixture( ...
+                'MODEL_DIR', tc.folder(starter)));
+
+            results = runtests(fullfile(fileparts(mfilename('fullpath')), ...
+                strrep(starter.suite, 'MilTest', 'ScriptTest')));
+
+            tc.verifyTrue(any([results.Failed]));
+        end
     end
 
     methods

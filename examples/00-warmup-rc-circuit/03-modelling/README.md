@@ -47,6 +47,17 @@ cd ../../../..
 - **Check your work:** see [MIL testing](../04-mil/README.md).
 - **Solution** (open after your own attempt): [`rc_plant.slx` and `build_rc_plant.m`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution/examples/00-warmup-rc-circuit/03-modelling/solution)
 
+## MATLAB-only simulation (no Simulink)
+Solve the same equations in plain MATLAB and compare the curve with your model. Copy the starter once (copying again replaces your file without asking), then complete the `TODO` steps:
+
+```matlab
+copyfile('examples/00-warmup-rc-circuit/03-modelling/starter/simulate_rc.m', 'examples/00-warmup-rc-circuit/03-modelling/traditional/')
+edit examples/00-warmup-rc-circuit/03-modelling/traditional/simulate_rc.m
+```
+
+- **Solution** (open after your own attempt): [`simulate_rc.m`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution/examples/00-warmup-rc-circuit/03-modelling/solution)
+- **Agent attempt:** one recorded run, without MCP, with its model, scripts and run log: [`solution/agentic`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution/examples/00-warmup-rc-circuit/03-modelling/solution/agentic)
+
 ## Human gate
 Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Inspect the model diagram and step-response plot before moving to Phase 04.
 
