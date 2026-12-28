@@ -4,7 +4,7 @@ Learn Model-Based Design with MATLAB/Simulink across **MIL, SIL and HIL**, and c
 **traditional workflow** with an **agentic workflow using MCP** in every phase.
 
 !!! note "Status"
-    V1 skeleton. Available today: examples 00 and 01, phases 01-04 (requirements to MIL). Everything else is planned.
+    V1 skeleton. Available today: examples 00 to 03, phases 01-04 (requirements to MIL). Everything else is planned.
 
 Exercises are on the `main` branch. Answers are on the [`solution` branch](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution); open it after your own attempt.
 
