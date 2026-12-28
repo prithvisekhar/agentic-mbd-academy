@@ -18,32 +18,40 @@ classdef MotorControlScriptTest < matlab.unittest.TestCase
         end
     end
 
+    methods
+        function [t, omega, V_cmd] = run(tc, omega_ref)
+            [t, omega, V_cmd] = simulate_motor(omega_ref);
+            tc.assertEqual(t(end), 3, 'AbsTol', 1e-6, 'The simulation must cover 0 to 3 s.');
+        end
+    end
+
     methods (Test)
         function testSettlingTime(tc)
-            [t, omega] = simulate_motor(1);
+            [t, omega] = tc.run(1);
             info = stepinfo(omega, t, 1);
             tc.verifyLessThan(info.SettlingTime, 2.0, 'REQ-001 failed: settling time exceeded 2.0 s.');
         end
 
         function testOvershoot(tc)
-            [t, omega] = simulate_motor(1);
+            [t, omega] = tc.run(1);
             info = stepinfo(omega, t, 1);
             tc.verifyLessThan(info.Overshoot, 5, 'REQ-002 failed: overshoot exceeded 5%.');
         end
 
         function testSteadyStateError(tc)
-            [~, omega] = simulate_motor(1);
+            [~, omega] = tc.run(1);
             tc.verifyLessThan(abs(1 - omega(end)), 0.01, 'REQ-003 failed: steady-state error exceeded 1%.');
         end
 
         function testZeroInput(tc)
-            [~, omega] = simulate_motor(0);
+            [~, omega] = tc.run(0);
             tc.verifyLessThanOrEqual(max(abs(omega)), 1e-6, 'REQ-004 failed: motor moved with no input.');
         end
 
         function testActuatorLimit(tc)
-            [~, ~, V_cmd] = simulate_motor(1);
+            [t, omega, V_cmd] = tc.run(1);
             tc.verifyLessThanOrEqual(max(abs(V_cmd)), 12 + 1e-9, 'REQ-005 failed: controller commanded more than 12 V.');
+            verifyMotorPlant(tc, t, omega, V_cmd);
         end
     end
 end

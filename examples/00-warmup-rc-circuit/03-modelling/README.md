@@ -48,7 +48,7 @@ cd ../../../..
 - **Solution** (open after your own attempt): [`rc_plant.slx` and `build_rc_plant.m`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution/examples/00-warmup-rc-circuit/03-modelling/solution)
 
 ## MATLAB-only simulation (no Simulink)
-Solve the same equations in plain MATLAB and compare the curve with your model. Copy the starter once, then complete the `TODO` steps:
+Solve the same equations in plain MATLAB and compare the curve with your model. Copy the starter once (copying again replaces your file without asking), then complete the `TODO` steps:
 
 ```matlab
 copyfile('examples/00-warmup-rc-circuit/03-modelling/starter/simulate_rc.m', 'examples/00-warmup-rc-circuit/03-modelling/traditional/')
