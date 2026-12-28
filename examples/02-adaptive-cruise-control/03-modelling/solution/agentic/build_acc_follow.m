@@ -1,7 +1,13 @@
 function modelPath = build_acc_follow(targetDir)
 %BUILD_ACC_FOLLOW Build and save acc_follow.slx.
 mdl = 'acc_follow';
-if bdIsLoaded(mdl), close_system(mdl, 0); end
+if bdIsLoaded(mdl)
+    % Human correction: the agent's version discarded unsaved work here.
+    if strcmp(get_param(mdl, 'Dirty'), 'on')
+        error('solution:unsavedModel', 'Save or close %s first: it has unsaved changes.', mdl);
+    end
+    close_system(mdl, 0);
+end
 new_system(mdl);
 % Ts is written literally so that tests only see the five scenario variables.
 set_param(mdl, 'SolverType', 'Fixed-step', 'Solver', 'ode4', ...

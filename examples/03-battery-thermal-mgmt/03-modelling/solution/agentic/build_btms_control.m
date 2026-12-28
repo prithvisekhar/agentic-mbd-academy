@@ -1,7 +1,13 @@
 function modelPath = build_btms_control(targetDir)
 %BUILD_BTMS_CONTROL Build and save btms_control.slx.
 mdl = 'btms_control';
-if bdIsLoaded(mdl), close_system(mdl, 0); end
+if bdIsLoaded(mdl)
+    % Human correction: the agent's version discarded unsaved work here.
+    if strcmp(get_param(mdl, 'Dirty'), 'on')
+        error('solution:unsavedModel', 'Save or close %s first: it has unsaved changes.', mdl);
+    end
+    close_system(mdl, 0);
+end
 new_system(mdl);
 set_param(mdl, 'SolverType', 'Fixed-step', 'Solver', 'FixedStepDiscrete', ...
     'FixedStep', '1', 'StopTime', '3600');
