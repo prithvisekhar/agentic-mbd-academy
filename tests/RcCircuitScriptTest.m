@@ -27,13 +27,13 @@ classdef RcCircuitScriptTest < matlab.unittest.TestCase
 
     methods (Test)
         function testTimeConstant(tc)
-            [t, V_c] = tc.run(5);
+            [t, V_c] = tc.simulate(5);
             tc.verifyEqual(interp1(t, V_c, 1), 5 * (1 - exp(-1)), 'AbsTol', 0.1, ...
                 'REQ-001 failed: V_c(tau) did not match 63.2% of V_in.');
         end
 
         function testSteadyState(tc)
-            [t, V_c] = tc.run(5);
+            [t, V_c] = tc.simulate(5);
             tc.verifyEqual(interp1(t, V_c, 5), 5, 'RelTol', 0.02, ...
                 'REQ-002 failed: V_c(5*tau) did not settle within tolerance.');
         end
