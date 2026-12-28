@@ -5,6 +5,9 @@ classdef SolutionTest < matlab.unittest.TestCase
         solution = struct( ...
             'rc', {{'00-warmup-rc-circuit', 'RcCircuitMilTest.m', 'rc_plant'}}, ...
             'motor', {{'01-motor-control', 'MotorControlMilTest.m', 'motor_speed'}});
+        agent = struct( ...
+            'rc', {{'00-warmup-rc-circuit', 'RcCircuit'}}, ...
+            'motor', {{'01-motor-control', 'MotorControl'}});
     end
 
     methods (Test)
@@ -24,6 +27,17 @@ classdef SolutionTest < matlab.unittest.TestCase
                 fullfile(tests, '..', 'examples', solution{1}, '03-modelling', 'solution')));
 
             results = runtests(fullfile(tests, strrep(solution{2}, 'MilTest', 'ScriptTest')));
+
+            tc.verifyTrue(all([results.Passed]));
+        end
+
+        function agentAnswerPassesRequirements(tc, agent)
+            tests = fileparts(mfilename('fullpath'));
+            tc.applyFixture(matlab.unittest.fixtures.EnvironmentVariableFixture('MODEL_DIR', ...
+                fullfile(tests, '..', 'examples', agent{1}, '03-modelling', 'solution', 'agentic')));
+
+            results = runtests({fullfile(tests, [agent{2} 'MilTest.m']), ...
+                fullfile(tests, [agent{2} 'ScriptTest.m'])});
 
             tc.verifyTrue(all([results.Passed]));
         end
