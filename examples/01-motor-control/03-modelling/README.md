@@ -47,6 +47,17 @@ cd ../../../..
 - **Check your work:** see [MIL testing](../04-mil/README.md).
 - **Solution** (open after your own attempt): [`motor_speed.slx` and `build_motor_speed.m`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution/examples/01-motor-control/03-modelling/solution)
 
+## MATLAB-only simulation (no Simulink)
+Solve the same equations in plain MATLAB and compare the curve with your model. Copy the starter once (copying again replaces your file without asking), then complete the `TODO` steps:
+
+```matlab
+copyfile('examples/01-motor-control/03-modelling/starter/simulate_motor.m', 'examples/01-motor-control/03-modelling/traditional/')
+edit examples/01-motor-control/03-modelling/traditional/simulate_motor.m
+```
+
+- **Solution** (open after your own attempt): [`simulate_motor.m`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution/examples/01-motor-control/03-modelling/solution)
+- **Agent attempt:** one recorded run, without MCP, with its model, scripts and run log: [`solution/agentic`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution/examples/01-motor-control/03-modelling/solution/agentic)
+
 ## Human gate
 Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Inspect the `DC Motor Plant` subsystem wiring and closed-loop step response plot.
 
