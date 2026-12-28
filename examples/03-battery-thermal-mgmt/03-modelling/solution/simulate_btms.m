@@ -25,7 +25,7 @@ for k = 1:numel(t)
 
     if k < numel(t)
         q = 200 * (m == 2) - 300 * (m == 1) + q_load - 5 * (T(k) - T_amb);
-        T(k + 1) = T(k) + q / 500;
+        T(k + 1) = T(k) + q / 5000;
     end
 end
 end
