@@ -19,7 +19,7 @@ classdef RcCircuitScriptTest < matlab.unittest.TestCase
     end
 
     methods
-        function [t, V_c] = run(tc, V_in)
+        function [t, V_c] = simulate(tc, V_in)
             [t, V_c] = simulate_rc(V_in);
             tc.assertEqual(t(end), 5, 'AbsTol', 1e-6, 'The simulation must cover 0 to 5 s.');
         end
@@ -39,7 +39,7 @@ classdef RcCircuitScriptTest < matlab.unittest.TestCase
         end
 
         function testZeroInput(tc)
-            [~, V_c] = tc.run(0);
+            [~, V_c] = tc.simulate(0);
             tc.verifyLessThanOrEqual(max(abs(V_c)), 1e-3, ...
                 'REQ-003 failed: V_c moved with no input.');
         end
