@@ -2,6 +2,10 @@ function modelPath = build_rc_plant(targetDir)
 %BUILD_RC_PLANT Build and save rc_plant.slx in targetDir.
 mdl = 'rc_plant';
 if bdIsLoaded(mdl)
+    % Human correction: the agent's version discarded unsaved work here.
+    if strcmp(get_param(mdl, 'Dirty'), 'on')
+        error('solution:unsavedModel', 'Save or close %s first: it has unsaved changes.', mdl);
+    end
     close_system(mdl, 0);
 end
 new_system(mdl);
