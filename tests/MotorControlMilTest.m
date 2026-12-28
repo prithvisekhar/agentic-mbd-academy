@@ -80,6 +80,7 @@ classdef MotorControlMilTest < matlab.unittest.TestCase
                 'REQ-005: the model needs V_cmd as its second root Outport.');
             tc.verifyLessThanOrEqual(max(abs(out.yout(:, 2))), tc.VoltageLimit + 1e-9, ...
                 'REQ-005 failed: controller commanded more than 12 V.');
+            verifyMotorPlant(tc, out.tout, out.yout(:, 1), out.yout(:, 2));
         end
 
         function testZeroInput(tc)

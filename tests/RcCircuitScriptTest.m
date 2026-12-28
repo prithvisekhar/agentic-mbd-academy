@@ -18,21 +18,28 @@ classdef RcCircuitScriptTest < matlab.unittest.TestCase
         end
     end
 
+    methods
+        function [t, V_c] = run(tc, V_in)
+            [t, V_c] = simulate_rc(V_in);
+            tc.assertEqual(t(end), 5, 'AbsTol', 1e-6, 'The simulation must cover 0 to 5 s.');
+        end
+    end
+
     methods (Test)
         function testTimeConstant(tc)
-            [t, V_c] = simulate_rc(5);
+            [t, V_c] = tc.run(5);
             tc.verifyEqual(interp1(t, V_c, 1), 5 * (1 - exp(-1)), 'AbsTol', 0.1, ...
                 'REQ-001 failed: V_c(tau) did not match 63.2% of V_in.');
         end
 
         function testSteadyState(tc)
-            [t, V_c] = simulate_rc(5);
+            [t, V_c] = tc.run(5);
             tc.verifyEqual(interp1(t, V_c, 5), 5, 'RelTol', 0.02, ...
                 'REQ-002 failed: V_c(5*tau) did not settle within tolerance.');
         end
 
         function testZeroInput(tc)
-            [~, V_c] = simulate_rc(0);
+            [~, V_c] = tc.run(0);
             tc.verifyLessThanOrEqual(max(abs(V_c)), 1e-3, ...
                 'REQ-003 failed: V_c moved with no input.');
         end
