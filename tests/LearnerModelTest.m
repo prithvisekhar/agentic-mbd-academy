@@ -57,6 +57,23 @@ classdef LearnerModelTest < matlab.unittest.TestCase
             tc.verifyFalse(any([results.Passed]));
         end
 
+        function clippingOnlyTheReportedCommandIsRejected(tc)
+            % The motor still gets the unlimited voltage; only the returned V_cmd is clipped.
+            folder = tc.alteredScript('(V_cmd - p.R * current', '(demand - p.R * current');
+
+            results = tc.runSuite('MotorControlScriptTest.m', folder);
+
+            tc.verifyTrue(tc.failed(results, 'testActuatorLimit'));
+        end
+
+        function scriptThatStopsEarlyIsRejected(tc)
+            folder = tc.alteredScript('linspace(0, 3, 3001)', 'linspace(0, 1.5, 1501)');
+
+            results = tc.runSuite('MotorControlScriptTest.m', folder);
+
+            tc.verifyTrue(tc.failed(results, 'testSteadyStateError'));
+        end
+
         function buildersIgnoreBaseWorkspaceVariables(tc)
             % A learner's own R or C must not leak into the reference models.
             tc.addModellingPath('00-warmup-rc-circuit');
@@ -73,6 +90,16 @@ classdef LearnerModelTest < matlab.unittest.TestCase
     end
 
     methods
+        function folder = alteredScript(tc, old, new)
+            source = fullfile(fileparts(mfilename('fullpath')), '..', 'examples', ...
+                '01-motor-control', '03-modelling', 'solution', 'simulate_motor.m');
+            tc.assumeTrue(isfile(source), 'Needs the solution script (solution branch).');
+            code = fileread(source);
+            tc.assertTrue(contains(code, old), ['Not found in the solution: ' old]);
+            folder = tc.emptyModelDir();
+            writelines(replace(code, old, new), fullfile(folder, 'simulate_motor.m'));
+        end
+
         function shadowInBase(tc, name)
             if evalin('base', ['exist(''' name ''', ''var'')'])
                 tc.addTeardown(@assignin, 'base', name, evalin('base', name));
