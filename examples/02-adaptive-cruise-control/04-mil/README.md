@@ -51,6 +51,14 @@ setenv('MODEL_DIR', '')
 - A test that passes proves little until you have seen it fail. Break your controller on purpose (for example, change the 1.5 s headway) and check that a test catches it. Then undo the change.
 - **Solution and grader** (open after your own attempt): [`04-mil/solution`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution/examples/02-adaptive-cruise-control/04-mil/solution)
 
+To grade your scenarios against faulty controllers, on the `solution` branch:
+
+```matlab
+setenv('SCENARIO_DIR', fullfile(pwd, 'examples', '02-adaptive-cruise-control', '04-mil', 'traditional'))
+runtests('tests/AccExerciseSolutionTest.m', 'ProcedureName', 'scenarios*')
+setenv('SCENARIO_DIR', '')
+```
+
 ## Solution
 The same tests run against the answers on the [`solution` branch](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution/examples/02-adaptive-cruise-control/03-modelling/solution).
 

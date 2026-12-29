@@ -1,0 +1,6 @@
+Requirement,ModelElement,Test
+REQ-001,"a_speed = 0.4 * (v_set - v(k));",AccScriptTest/testReachesSetSpeed
+REQ-002,"spacing = a_gap < a_speed;",AccScriptTest/testNoSpeedOvershoot
+REQ-003,"a_gap = 0.1 * (gap(k) - (5 + 1.5 * v(k)))",AccScriptTest/testKeepsDesiredGap
+REQ-004,"a_gap = 0.1 * (gap(k) - (5 + 1.5 * v(k)))",AccScriptTest/testBrakingLead
+REQ-005,"min(max(a_cmd(k), -3), 2)",AccScriptTest/testAccelerationLimit
