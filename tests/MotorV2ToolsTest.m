@@ -32,19 +32,19 @@ classdef MotorV2ToolsTest < matlab.unittest.TestCase
 
         function goodHilLogPasses(tc)
             t = (0:0.01:3).';
-            r = analyse_hil_log(tc.log(t, 1 - exp(-t / 0.3), 10 * ones(size(t))), 1);
+            r = analyse_hil_log(tc.writeLog(t, 1 - exp(-t / 0.3), 10 * ones(size(t))), 1);
             tc.verifyTrue(r.pass);
         end
 
         function overVoltageHilLogFails(tc)
             t = (0:0.01:3).';
-            r = analyse_hil_log(tc.log(t, 1 - exp(-t / 0.3), 13 * ones(size(t))), 1);
+            r = analyse_hil_log(tc.writeLog(t, 1 - exp(-t / 0.3), 13 * ones(size(t))), 1);
             tc.verifyFalse(r.pass);
         end
 
         function shortHilLogFails(tc)
             t = (0:0.01:1.5).';
-            r = analyse_hil_log(tc.log(t, 1 - exp(-t / 0.1), 10 * ones(size(t))), 1);
+            r = analyse_hil_log(tc.writeLog(t, 1 - exp(-t / 0.1), 10 * ones(size(t))), 1);
             tc.verifyFalse(r.pass);
         end
 
@@ -66,7 +66,7 @@ classdef MotorV2ToolsTest < matlab.unittest.TestCase
     end
 
     methods
-        function file = log(tc, t, omega, V_cmd)
+        function file = writeLog(tc, t, omega, V_cmd)
             folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
             file = fullfile(folder, 'log.csv');
             writetable(table(t, omega, V_cmd), file);
