@@ -48,6 +48,32 @@ classdef MotorV2ToolsTest < matlab.unittest.TestCase
             tc.verifyFalse(r.pass);
         end
 
+        function steadyStateErrorIsJudgedAtThreeSeconds(tc)
+            t = (0:0.01:10).';
+            omega = (1 - exp(-t / 0.3)) .* (0.985 + 0.015 * (t > 3.5));
+            r = analyse_hil_log(tc.writeLog(t, omega, 10 * ones(size(t))), 1);
+            tc.verifyFalse(r.pass);
+        end
+
+        function hilLogWithAGapFails(tc)
+            t = [0:0.01:1.8, 2.5:0.01:3].';
+            r = analyse_hil_log(tc.writeLog(t, 1 - exp(-t / 0.3), 10 * ones(size(t))), 1);
+            tc.verifyFalse(r.pass);
+        end
+
+        function hilLogWithABlankValueFails(tc)
+            t = (0:0.01:3).';
+            V_cmd = 10 * ones(size(t));
+            V_cmd(50) = NaN;
+            r = analyse_hil_log(tc.writeLog(t, 1 - exp(-t / 0.3), V_cmd), 1);
+            tc.verifyFalse(r.pass);
+        end
+
+        function codeCheckOfNoFilesIsAnError(tc)
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            tc.verifyError(@() run_code_checks(folder), 'codecheck:noFiles');
+        end
+
         function codeCheckReportsAProblem(tc)
             folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
             writelines(["function y = bad(x)"; "unused = 1"; "y = x"; "end"], fullfile(folder, 'bad.m'));
