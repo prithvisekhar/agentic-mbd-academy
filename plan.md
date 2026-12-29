@@ -26,14 +26,14 @@ Status keys: [ ] to do, [~] in progress, [x] done.
 **Exit criteria:** MIL vs SIL equivalence shown; HIL logs committed; comparison log complete.
 
 ## V3 - Adaptive Cruise Control
-- [ ] Tier 1 CTMS Cruise Control rebuild (own model)
-- [ ] Own Stateflow mode logic: speed vs spacing control
+- [~] Tier 1 CTMS Cruise Control rebuild (exercise written; agentic run not recorded)
+- [~] Own Stateflow mode logic: speed vs spacing control (exercise written; agentic run not recorded)
 - [~] Requirements traceability (checker and exercise written; agentic run not recorded)
 - [~] Scenario-based tests (exercise written); optional MPC variant (Tier 2) not started
 - [ ] PIL / two-board or CAN HIL guide
 
 ## V4 - Battery Thermal Management
-- [ ] Own Stateflow chart: Off / Cooling / Heating / Fault with hysteresis
+- [~] Own Stateflow chart: Off / Cooling / Heating / Fault with hysteresis (exercise written; agentic run not recorded)
 - [ ] Digital I/O mapping: heater, fan or pump outputs; fault input
 - [ ] TCLab HIL guide
 - [ ] Optional Tier 2: Simscape Battery coolant control comparison
