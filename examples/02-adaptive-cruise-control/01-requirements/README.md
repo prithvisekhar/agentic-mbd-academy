@@ -24,6 +24,27 @@ Testable requirements for set speed, safe gap and acceleration limits. The numbe
 - **Starter:** [`traditional/requirements.md`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/main/examples/02-adaptive-cruise-control/01-requirements/traditional/requirements.md) or [`agentic/requirements.md`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/main/examples/02-adaptive-cruise-control/01-requirements/agentic/requirements.md)
 - **Solution** (open after your own attempt): [`requirements.md`](https://github.com/prithvisekhar/agentic-mbd-academy/blob/solution/examples/02-adaptive-cruise-control/01-requirements/traditional/requirements.md)
 
+## Exercise: traceability
+Do this after modelling and MIL testing. Link each requirement to the part of your model that meets it and to the test that proves it.
+
+```matlab
+copyfile('examples/02-adaptive-cruise-control/01-requirements/starter/trace_acc.csv', 'examples/02-adaptive-cruise-control/01-requirements/traditional/')
+edit examples/02-adaptive-cruise-control/01-requirements/traditional/trace_acc.csv
+addpath('examples/02-adaptive-cruise-control/01-requirements')
+findings = check_trace('examples/02-adaptive-cruise-control/01-requirements/traditional/trace_acc.csv', ...
+    'examples/02-adaptive-cruise-control/03-modelling/traditional')
+```
+
+| Column | Simulink option | MATLAB option |
+|---|---|---|
+| ModelElement | A block name, such as `Mode logic` | Text copied from `simulate_acc.m` |
+| Test | `ClassName/methodName`, such as `AccScriptTest/testBrakingLead` | The same |
+
+- Put quotes round a value that contains a comma.
+- The test must mention the requirement ID, for example in its failure message.
+- An empty table means every link exists. It does not mean the links make sense: check that at the human gate.
+- **Solution** (open after your own attempt): [`01-requirements/solution`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution/examples/02-adaptive-cruise-control/01-requirements/solution)
+
 ## Human gate
 Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Confirm every requirement has a number and a unit.
 
