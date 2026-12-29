@@ -43,7 +43,10 @@ classdef AccScriptTest < matlab.unittest.TestCase
         end
 
         function testBrakingLead(tc)
-            [~, ~, gap] = tc.simulate(25, 30, 42.5, [0 10 15 60], [25 25 15 15]);
+            [t, v, gap] = tc.simulate(25, 30, 42.5, [0 10 15 60], [25 25 15 15]);
+            lead = interp1([0 10 15 60], [25 25 15 15], t);
+            tc.verifyEqual(gap, 42.5 + cumtrapz(t, lead - v), 'AbsTol', 0.5, ...
+                'The gap does not match gap0 and the two speeds.');
             tc.verifyGreaterThan(min(gap), 10, 'REQ-004 failed: came too close to a braking lead.');
         end
 
@@ -56,6 +59,10 @@ classdef AccScriptTest < matlab.unittest.TestCase
             a = lsim(ss(-2, 2, 1, 0), interp1(t, a_cmd, grid), grid);
             tc.verifyEqual(interp1(t, v, grid), 30 + cumtrapz(grid, a), 'AbsTol', 0.2, ...
                 'REQ-005 failed: the vehicle did not receive the reported a_cmd.');
+
+            % Far behind a fast lead: the only case that reaches the upper limit.
+            [~, ~, ~, a_cmd] = tc.simulate(20, 30, 1000, [0 30], [40 40]);
+            tc.verifyLessThanOrEqual(max(a_cmd), 2 + 1e-9, 'REQ-005 failed: acceleration command too large.');
         end
     end
 end
