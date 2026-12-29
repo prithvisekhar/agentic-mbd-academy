@@ -8,7 +8,7 @@ Run the speed controller on a real motor and compare with the MIL response.
 
 === "Traditional"
     1. Complete the [bill of materials](../hardware/bill-of-materials.md) and [wiring](../hardware/wiring.md), and have them reviewed.
-    2. Deploy the discrete controller with the Simulink Support Package for Arduino.
+    2. Deploy the discrete controller with the Simulink Support Package for Arduino. Do not use the MIL gains until the motor is measured; see [safety](../hardware/safety.md).
     3. A human starts and stops every run, with power within reach.
     4. Save a CSV log with columns `t`, `omega`, `V_cmd`, starting at the step.
 

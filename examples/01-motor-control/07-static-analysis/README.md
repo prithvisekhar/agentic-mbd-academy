@@ -21,7 +21,7 @@ addpath('examples/01-motor-control/07-static-analysis')
 findings = run_code_checks('examples/01-motor-control/03-modelling/traditional')
 ```
 
-An empty table means no findings. It does not mean the code is correct.
+An empty table means no findings. It does not mean the code is correct. A folder with no `.m` files is an error: a Simulink-only folder has nothing for this check.
 
 ## Human gate
 Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Approve every justification.
