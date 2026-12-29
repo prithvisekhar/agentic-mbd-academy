@@ -8,7 +8,7 @@
 
 A forkable, self-paced learning project for engineers building capability in **agentic Model-Based Design (MBD)** across **MIL, SIL, PIL, and HIL**—comparing a **Traditional Simulink workflow** side by side with an **Agentic workflow using MCP** in every phase.
 
-> **Available today: examples 00 and 01, phases 01-04 (requirements to MIL). Everything else is planned.**
+> **Available today: examples 00 to 03, phases 01-04 (requirements to MIL). Everything else is planned.**
 
 ---
 
@@ -25,7 +25,7 @@ A forkable, self-paced learning project for engineers building capability in **a
 | Branch | What it holds |
 |---|---|
 | `main` | Exercises: starter models, script skeletons and blank templates. The site is built from it |
-| [`solution`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution) | The same repository with the answers for examples 00 and 01, phases 01-04 |
+| [`solution`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution) | The same repository with the answers for examples 00 to 03, phases 01-04 |
 
 ---
 

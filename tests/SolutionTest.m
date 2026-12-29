@@ -4,10 +4,14 @@ classdef SolutionTest < matlab.unittest.TestCase
     properties (TestParameter)
         solution = struct( ...
             'rc', {{'00-warmup-rc-circuit', 'RcCircuitMilTest.m', 'rc_plant'}}, ...
-            'motor', {{'01-motor-control', 'MotorControlMilTest.m', 'motor_speed'}});
+            'motor', {{'01-motor-control', 'MotorControlMilTest.m', 'motor_speed'}}, ...
+            'acc', {{'02-adaptive-cruise-control', 'AccMilTest.m', 'acc_follow'}}, ...
+            'btms', {{'03-battery-thermal-mgmt', 'BtmsMilTest.m', 'btms_control'}});
         agent = struct( ...
             'rc', {{'00-warmup-rc-circuit', 'RcCircuit'}}, ...
-            'motor', {{'01-motor-control', 'MotorControl'}});
+            'motor', {{'01-motor-control', 'MotorControl'}}, ...
+            'acc', {{'02-adaptive-cruise-control', 'Acc'}}, ...
+            'btms', {{'03-battery-thermal-mgmt', 'Btms'}});
     end
 
     methods (Test)
@@ -71,10 +75,9 @@ classdef SolutionTest < matlab.unittest.TestCase
 
     methods
         function name = modelOf(~, suite)
-            name = 'rc_plant';
-            if strcmp(suite, 'MotorControl')
-                name = 'motor_speed';
-            end
+            models = struct('RcCircuit', 'rc_plant', 'MotorControl', 'motor_speed', ...
+                'Acc', 'acc_follow', 'Btms', 'btms_control');
+            name = models.(suite);
         end
     end
 end
