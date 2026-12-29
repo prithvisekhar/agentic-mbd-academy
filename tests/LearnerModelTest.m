@@ -43,7 +43,7 @@ classdef LearnerModelTest < matlab.unittest.TestCase
             % MBD_NO_SOLUTION stands in for the exercise branch, which has no solution folder.
             tc.applyFixture(matlab.unittest.fixtures.EnvironmentVariableFixture( ...
                 'MBD_NO_SOLUTION', '1'));
-            for suite = {'MotorControlMilTest.m', 'RcCircuitMilTest.m'}
+            for suite = {'MotorControlMilTest.m', 'RcCircuitMilTest.m', 'AccMilTest.m', 'BtmsMilTest.m'}
                 results = tc.runSuite(suite{1}, '');
 
                 tc.verifyTrue(all([results.Incomplete]));

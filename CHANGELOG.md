@@ -9,3 +9,4 @@
 - Motor controller limited to 12 V with anti-windup (REQ-005).
 - Exercise (`main`) and solution branches, with starter files for examples 00 and 01.
 - MATLAB-only simulations for examples 00 and 01 with their own requirement tests; one recorded agent attempt (without MCP) on `solution`.
+- Examples 02 and 03, phases 01-04, with mode logic in a MATLAB Function block.
