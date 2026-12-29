@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased
+- 02: cruise control rebuild exercise. 02 and 03: Stateflow chart exercises.
 - 02 ACC: traceability exercise (`check_trace`) and scenario-test exercise, with starters. No Stateflow needed.
 
 ## V1 - 2026-11-30
