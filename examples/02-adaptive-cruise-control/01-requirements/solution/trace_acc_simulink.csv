@@ -1,0 +1,6 @@
+Requirement,ModelElement,Test
+REQ-001,"Set speed",AccScriptTest/testReachesSetSpeed
+REQ-002,"Mode logic",AccScriptTest/testNoSpeedOvershoot
+REQ-003,"Mode logic",AccScriptTest/testKeepsDesiredGap
+REQ-004,"Mode logic",AccScriptTest/testBrakingLead
+REQ-005,"Mode logic",AccScriptTest/testAccelerationLimit
