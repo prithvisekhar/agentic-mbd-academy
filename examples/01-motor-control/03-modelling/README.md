@@ -58,6 +58,8 @@ edit examples/01-motor-control/03-modelling/traditional/simulate_motor.m
 - **Solution** (open after your own attempt): [`simulate_motor.m`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution/examples/01-motor-control/03-modelling/solution)
 - **Agent attempt:** one recorded run, without MCP, with its model, scripts and run log: [`solution/agentic`](https://github.com/prithvisekhar/agentic-mbd-academy/tree/solution/examples/01-motor-control/03-modelling/solution/agentic)
 
+Extra task: [modernise a legacy model](legacy-modernisation.md).
+
 ## Human gate
 Complete `review-gate.md` (copy from `common/templates/review-gate-template.md`). Inspect the `DC Motor Plant` subsystem wiring and closed-loop step response plot.
 
