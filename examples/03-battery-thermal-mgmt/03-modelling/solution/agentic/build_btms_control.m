@@ -26,8 +26,6 @@ add('simulink/Sources/Constant', 'Load', 'Value', 'q_load', 'SampleTime', '1');
 add('simulink/User-Defined Functions/MATLAB Function', 'Controller');
 add('simulink/Discrete/Unit Delay', 'ModeMemory', ...
     'InitialCondition', '0', 'SampleTime', '1');
-add('simulink/Discrete/Unit Delay', 'HoldMemory', ...
-    'InitialCondition', '60', 'SampleTime', '1');
 add('simulink/Math Operations/Sum', 'Loss', 'Inputs', '+-');
 add('simulink/Math Operations/Gain', 'LossGain', 'Gain', '5');
 add('simulink/Math Operations/Sum', 'HeatSum', 'Inputs', '++-');
@@ -39,7 +37,7 @@ add('simulink/Sinks/Out1', 'mode');
 
 cfg = get_param([mdl '/Controller'], 'MATLABFunctionConfiguration');
 cfg.FunctionScript = strjoin({
-    'function [mode, hold, q_act] = controller(T, t, t_fault, mode_prev, hold_prev)'
+    'function [mode, q_act] = controller(T, t, t_fault, mode_prev)'
     '%#codegen'
     '% Modes: 0 Off, 1 Cooling, 2 Heating, 3 Fault (latched).'
     'reading = T;'
@@ -49,22 +47,14 @@ cfg.FunctionScript = strjoin({
     'mode = mode_prev;'
     'if mode_prev == 3 || reading < -40 || reading > 90'
     '    mode = 3;'
-    'elseif hold_prev >= 60'
-    '    % Minimum 60 s between normal mode changes; a fault is not delayed.'
-    '    if mode_prev == 0 && reading > 35'
-    '        mode = 1;'
-    '    elseif mode_prev == 0 && reading < 10'
-    '        mode = 2;'
-    '    elseif mode_prev == 1 && reading < 30'
-    '        mode = 0;'
-    '    elseif mode_prev == 2 && reading > 15'
-    '        mode = 0;'
-    '    end'
-    'end'
-    'if mode ~= mode_prev'
-    '    hold = 1;'
-    'else'
-    '    hold = min(hold_prev + 1, 60);'
+    'elseif mode_prev == 0 && reading > 35'
+    '    mode = 1;'
+    'elseif mode_prev == 0 && reading < 10'
+    '    mode = 2;'
+    'elseif mode_prev == 1 && reading < 30'
+    '    mode = 0;'
+    'elseif mode_prev == 2 && reading > 15'
+    '    mode = 0;'
     'end'
     'q_act = 200*double(mode == 2) - 300*double(mode == 1);'
     'end'}, newline);
@@ -74,13 +64,11 @@ wire('Temperature/1', 'Controller/1');
 wire('Clock/1', 'Controller/2');
 wire('FaultTime/1', 'Controller/3');
 wire('ModeMemory/1', 'Controller/4');
-wire('HoldMemory/1', 'Controller/5');
 wire('Controller/1', 'ModeMemory/1');
-wire('Controller/2', 'HoldMemory/1');
 wire('Temperature/1', 'Loss/1');
 wire('Ambient/1', 'Loss/2');
 wire('Loss/1', 'LossGain/1');
-wire('Controller/3', 'HeatSum/1');
+wire('Controller/2', 'HeatSum/1');
 wire('Load/1', 'HeatSum/2');
 wire('LossGain/1', 'HeatSum/3');
 wire('HeatSum/1', 'Temperature/1');
