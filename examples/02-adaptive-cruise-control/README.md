@@ -17,7 +17,7 @@
 ## Phases
 - [Requirements](01-requirements/README.md)
 - [Architecture](02-architecture/README.md)
-- [Modelling](03-modelling/README.md)
+- [Modelling](03-modelling/README.md) ([cruise control warm-up](03-modelling/cruise-control.md))
 - [MIL testing](04-mil/README.md)
 - [Code generation](05-codegen/README.md)
 - [SIL testing](06-sil/README.md)
