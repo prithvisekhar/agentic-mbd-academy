@@ -51,11 +51,27 @@ classdef BtmsScriptTest < matlab.unittest.TestCase
             tc.verifyTrue(all(ismember(mode, 0:3)), 'REQ-004 failed: unknown mode.');
         end
 
+        function testActuatorsFollowMode(tc)
+            % The temperature must be the one the reported mode produces.
+            for c = [25 25 100 7200; 0 0 0 3600].'
+                [t, T, mode] = tc.simulate(c(1), c(2), c(3), c(4), Inf);
+                q = 200 * (mode == 2) - 300 * (mode == 1) + c(3) - 5 * (T - c(2));
+                expected = T(1) + [0; cumsum(q(1:end-1) .* diff(t))] / 5000;
+                tc.verifyEqual(T, expected, 'AbsTol', 0.5, ...
+                    'REQ-004 failed: heater or cooler does not match the mode.');
+            end
+        end
+
         function testSensorFaultLatches(tc)
-            [t, T, mode] = tc.simulate(40, 25, 0, 1200, 300);
-            tc.verifyTrue(all(mode(t >= 301) == 3), 'REQ-005 failed: fault did not latch.');
-            tc.verifyLessThan(T(end), T(t == 300), 'REQ-005 failed: temperature should only drift to ambient.');
+            % The fault arrives while the cooler is running.
+            [t, T, mode] = tc.simulate(40, 25, 0, 1200, 60);
+            tc.verifyTrue(all(mode(t >= 61) == 3), 'REQ-005 failed: fault not detected.');
+            tc.verifyLessThan(T(end), T(t == 60), 'REQ-005 failed: temperature should only drift to ambient.');
             tc.verifyGreaterThan(T(end), 25, 'REQ-005 failed: cooler still running in Fault.');
+
+            % The reading comes back into range as the battery drifts to ambient.
+            [~, ~, mode] = tc.simulate(95, 25, 0, 1200, Inf);
+            tc.verifyTrue(all(mode == 3), 'REQ-005 failed: fault did not latch.');
         end
     end
 end
