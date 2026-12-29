@@ -19,7 +19,7 @@ Status keys: [ ] to do, [~] in progress, [x] done.
 **Exit criteria:** site live; CI green; one learner completes 00 and 01 phases 01-04.
 
 ## V2 - Motor control complete
-- [ ] 01 phases 05-09: code generation, SIL back-to-back, static analysis, Arduino HIL, evidence pack
+- [~] 01 phases 05-09 (pages and tools written; code generation, SIL, HIL untested): code generation, SIL back-to-back, static analysis, Arduino HIL, evidence pack
 - [ ] Agentic legacy modernisation task (CTMS DC Motor model -> current release)
 - [ ] Comparison-log analysis for 01 (Traditional vs Agentic)
 

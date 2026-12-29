@@ -8,7 +8,7 @@
 
 A forkable, self-paced learning project for engineers building capability in **agentic Model-Based Design (MBD)** across **MIL, SIL, PIL, and HIL**—comparing a **Traditional Simulink workflow** side by side with an **Agentic workflow using MCP** in every phase.
 
-> **Available today: examples 00 to 03, phases 01-04 (requirements to MIL). Everything else is planned.**
+> **Available today: examples 00 to 03, phases 01-04 (requirements to MIL). Example 01 also has draft phases 05-09 (code generation, SIL and HIL untested). Everything else is planned.**
 
 ---
 
