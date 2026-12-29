@@ -28,8 +28,8 @@ Status keys: [ ] to do, [~] in progress, [x] done.
 ## V3 - Adaptive Cruise Control
 - [ ] Tier 1 CTMS Cruise Control rebuild (own model)
 - [ ] Own Stateflow mode logic: speed vs spacing control
-- [ ] Requirements traceability (both tracks)
-- [ ] Scenario-based tests; optional MPC variant (Tier 2)
+- [~] Requirements traceability (checker and exercise written; agentic run not recorded)
+- [~] Scenario-based tests (exercise written); optional MPC variant (Tier 2) not started
 - [ ] PIL / two-board or CAN HIL guide
 
 ## V4 - Battery Thermal Management
