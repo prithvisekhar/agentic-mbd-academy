@@ -11,13 +11,13 @@ Build the first-order RC plant model $\dot{V}_c = \frac{V_{\text{in}} - V_c}{RC}
 
 === "Agentic (MCP)"
     1. Prompt your agent:
-       > "Build `rc_plant.slx` in `agentic/` implementing V_c' = (V_in - V_c)/(R*C) with R = 10e3, C = 100e-6, V_in = 5 V step at t = 0, and StopTime = 5 s. Show me the block connections and plot V_c vs the analytical solution."
+       > "Build `rc_plant.slx` in `agentic/` implementing V_c' = (V_in - V_c)/(R*C) with R = 10e3, C = 100e-6, V_in = 5 V step at t = 0, and StopTime = 5 s. Make `V_c` the first root Outport and store `R`, `C` and `V_in` in the model workspace. Show me the block connections and plot V_c vs the analytical solution."
     2. **Check for common agent pitfalls:** agent hardcoding `0.1` instead of `1/(R*C)` (making parameter sweeps impossible) or forgetting to close/save the model cleanly.
 
 ## Files: pick the Simulink or the MATLAB option
 Run these from the repository root. Use `agentic` in place of `traditional` for the agentic track.
 
-**Simulink option** - draw the model. The starter has the ports and parameters only.
+**Simulink option** - draw the model. The starter has the ports and parameters only. The starter is saved in R2026b and does not open in older releases. If you have an older release, use the MATLAB option below or MATLAB Online.
 
 ```matlab
 copyfile('examples/00-warmup-rc-circuit/03-modelling/starter/rc_plant.slx', 'examples/00-warmup-rc-circuit/03-modelling/traditional/')
